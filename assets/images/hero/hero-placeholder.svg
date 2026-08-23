@@ -1,0 +1,10 @@
+<svg viewBox="0 0 480 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="480" height="600" fill="#2F5FA3"/>
+  <g opacity="0.5" stroke="#FFFFFF" stroke-width="1">
+    <circle cx="240" cy="260" r="120"/>
+    <circle cx="240" cy="260" r="170"/>
+    <circle cx="240" cy="260" r="70"/>
+  </g>
+  <path d="M240 190c-14 0-24 10.5-24 26 0 17 7.6 28.8 9 45 1 10.5 4.3 20 10 20s8-7.6 9.6-16.3c1.4-8.6 2.8-8.6 4.3 0C250.5 373 253.5 381 258 381s9-9.5 10-20c1.4-16.2 9-28 9-45 0-15.5-10-26-24-26" fill="none" stroke="#C8102E" stroke-width="3" stroke-linejoin="round"/>
+  <text x="40" y="540" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="13" opacity="0.85">Thuso Dental &#183; General &amp; Orthodontic Care</text>
+</svg>
