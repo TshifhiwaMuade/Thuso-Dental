@@ -1,0 +1,129 @@
+<?php
+require __DIR__ . '/inc/bootstrap.php';
+require __DIR__ . '/inc/booking.php';
+
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+]);
+session_start();
+$_SESSION['token'] ??= bin2hex(random_bytes(16));
+
+$today = new DateTimeImmutable('today');
+$errors = [];
+$problem = '';
+$booking = read_booking(['treatment' => $_GET['for'] ?? '', 'time' => 'any', 'visit_for' => 'me', 'contact' => 'call']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $booking = read_booking($_POST);
+    $token = is_string($_POST['token'] ?? null) ? $_POST['token'] : '';
+    if (!hash_equals($_SESSION['token'], $token)) {
+        $problem = 'This page was open for a long time, so nothing was sent. Please press the button again.';
+    } elseif (($_POST['website'] ?? '') !== '') {
+        // Only a bot fills in the hidden field.
+        $problem = 'We couldn’t send your request. Please contact the practice.';
+    } elseif (!($errors = booking_errors($booking, $today))) {
+        if (!too_many_requests($_SERVER['REMOTE_ADDR'] ?? '') && send_booking($booking)) {
+            $_SESSION['sent'] = [
+                'treatment' => treatments('booked')[$booking['treatment']]['name'],
+                'contact' => $booking['contact'],
+            ];
+            unset($_SESSION['token']);
+            header('Location: book.php?sent=1', true, 303);
+            exit;
+        }
+        $problem = 'We couldn’t send your request, and the practice hasn’t received it. Please contact us directly.';
+    }
+}
+
+$sent = isset($_GET['sent']) ? ($_SESSION['sent'] ?? null) : null;
+
+$error = fn (string $key): string => isset($errors[$key])
+    ? '<p class="error" id="' . $key . '-error">' . e($errors[$key]) . '</p>' : '';
+$invalid = fn (string $key): string => isset($errors[$key])
+    ? ' aria-invalid="true" aria-describedby="' . $key . '-error"' : '';
+$options = function (string $key, array $choices) use ($booking): string {
+    $html = '';
+    foreach ($choices as $value => $label) {
+        $checked = $booking[$key] === $value ? ' checked' : '';
+        $html .= "<label class=\"choice\"><input type=\"radio\" id=\"$key-$value\" name=\"$key\" value=\"$value\"$checked required><span>" . e($label) . '</span></label>';
+    }
+    return $html;
+};
+
+$title = ($errors || $problem ? 'Problem: ' : '') . 'Book a visit to ' . practice('name');
+$description = 'Request a time for scaling, teeth whitening, dentures, restorations or orthodontics.';
+require __DIR__ . '/inc/header.php';
+?>
+<?php if ($sent): ?>
+<section class="sent">
+  <div class="wrap">
+    <h1>Request sent</h1>
+    <p>We have your request for <?= e(mb_strtolower($sent['treatment'])) ?>. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$sent['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
+    <p><a href="treatments.php">How to prepare for your visit</a></p>
+  </div>
+</section>
+<?php else: ?>
+<div class="page-head">
+  <div class="wrap">
+    <h1>Book a visit</h1>
+    <p>This is for the five longer treatments. In pain, or need a check-up? <a href="treatments.php#walk-in">Walk in instead</a>.</p>
+  </div>
+</div>
+<form class="wrap booking" method="post" action="book.php">
+<?php if ($errors || $problem): ?>
+  <div class="problem" role="alert">
+    <p><strong><?= e($problem ?: 'Please check the form. Nothing has been sent yet.') ?></strong></p>
+<?php if ($problem && shows(practice('phone'))): ?>
+    <p>Call <?= phone_link() ?></p>
+<?php endif ?>
+  </div>
+<?php endif ?>
+  <input type="hidden" name="token" value="<?= e($_SESSION['token']) ?>">
+  <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset class="pick"<?= $invalid('treatment') ?>>
+    <legend>What do you need?</legend>
+    <?= $error('treatment') ?>
+<?php foreach (treatments('booked') as $slug => $treatment): ?>
+    <label class="band <?= e($treatment['cloth']) ?>"><input type="radio" id="treatment-<?= e($slug) ?>" name="treatment" value="<?= e($slug) ?>"<?= $booking['treatment'] === $slug ? ' checked' : '' ?> required><strong><?= e($treatment['name']) ?></strong><span><?= e($treatment['line']) ?></span></label>
+<?php endforeach ?>
+  </fieldset>
+
+  <div class="details">
+    <fieldset>
+      <legend>When suits you?</legend>
+      <label for="date">Preferred date</label>
+      <?= $error('date') ?>
+      <input type="date" id="date" name="date" value="<?= e($booking['date']) ?>" min="<?= $today->modify('+1 day')->format('Y-m-d') ?>" max="<?= $today->modify('+6 months')->format('Y-m-d') ?>" required<?= $invalid('date') ?>>
+      <div role="group" aria-label="Time of day" class="choices"><?= $error('time') . $options('time', TIMES_OF_DAY) ?></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your details</legend>
+      <p class="label" id="visit-label">Who is the visit for?</p>
+      <div role="group" aria-labelledby="visit-label" class="choices"><?= $error('visit_for') . $options('visit_for', VISIT_FOR) ?></div>
+      <label for="name">Your name</label>
+      <?= $error('name') ?>
+      <input id="name" name="name" autocomplete="name" maxlength="100" value="<?= e($booking['name']) ?>" required<?= $invalid('name') ?>>
+      <label for="phone">Cellphone number</label>
+      <?= $error('phone') ?>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="25" value="<?= e($booking['phone']) ?>" required<?= $invalid('phone') ?>>
+      <label for="email">Email (optional)</label>
+      <?= $error('email') ?>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="150" value="<?= e($booking['email']) ?>"<?= $invalid('email') ?>>
+      <p class="label" id="contact-label">How should we contact you?</p>
+      <div role="group" aria-labelledby="contact-label" class="choices"><?= $error('contact') . $options('contact', CONTACT_BY) ?></div>
+      <label for="note">Anything we should know about the timing? (optional)</label>
+      <textarea id="note" name="note" rows="3" maxlength="500" aria-describedby="note-help"><?= e($booking['note']) ?></textarea>
+      <p class="help" id="note-help">Please keep medical details for the dentist.</p>
+    </fieldset>
+
+    <?= $error('consent') ?>
+    <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes"<?= $booking['consent'] ? ' checked' : '' ?> required<?= $invalid('consent') ?>><span>I agree that <?= e(practice('name')) ?> may use these details, including the treatment I chose, to arrange this visit. If it’s for someone else, I may act for them. <a href="privacy.php">Privacy notice</a></span></label>
+    <button class="button" type="submit">Send request</button>
+  </div>
+</form>
+<?php endif ?>
+<?php require __DIR__ . '/inc/footer.php';

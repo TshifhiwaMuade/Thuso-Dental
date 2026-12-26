@@ -1,0 +1,146 @@
+<?php
+/** Checks and sends booking requests. Nothing is stored on the server. */
+
+const TIMES_OF_DAY = ['morning' => 'Morning', 'afternoon' => 'Afternoon', 'any' => 'Any time'];
+const VISIT_FOR = ['me' => 'Me', 'other' => 'My child or someone I look after'];
+const CONTACT_BY = ['call' => 'Phone call', 'whatsapp' => 'WhatsApp', 'email' => 'Email'];
+
+/** One trimmed line of input, with line breaks and control characters removed. */
+function input_line(array $post, string $key, int $max): string
+{
+    $text = is_string($post[$key] ?? null) ? $post[$key] : '';
+    $text = mb_scrub($text, 'UTF-8');
+    return mb_substr(trim(preg_replace('/[\p{Cc}\s]+/u', ' ', $text)), 0, $max);
+}
+
+function read_booking(array $post): array
+{
+    $note = is_string($post['note'] ?? null) ? mb_scrub($post['note'], 'UTF-8') : '';
+    return [
+        'treatment' => input_line($post, 'treatment', 40),
+        'date'      => input_line($post, 'date', 10),
+        'time'      => input_line($post, 'time', 20),
+        'visit_for' => input_line($post, 'visit_for', 20),
+        'name'      => input_line($post, 'name', 100),
+        'phone'     => input_line($post, 'phone', 25),
+        'email'     => input_line($post, 'email', 150),
+        'contact'   => input_line($post, 'contact', 20),
+        'note'      => mb_substr(trim(preg_replace('/[^\P{Cc}\n]/u', '', $note)), 0, 500),
+        'consent'   => ($post['consent'] ?? '') === 'yes',
+    ];
+}
+
+/** @return array<string, string> messages by field name, empty when all is well */
+function booking_errors(array $booking, DateTimeImmutable $today): array
+{
+    $errors = [];
+    if (!isset(treatments('booked')[$booking['treatment']])) {
+        $errors['treatment'] = 'Choose a treatment.';
+    }
+
+    $date = DateTimeImmutable::createFromFormat('!Y-m-d', $booking['date']);
+    if (!$date || $date->format('Y-m-d') !== $booking['date']) {
+        $errors['date'] = 'Choose a date.';
+    } elseif ($date <= $today) {
+        $errors['date'] = 'Choose a date from tomorrow onwards.';
+    } elseif ($date > $today->modify('+6 months')) {
+        $errors['date'] = 'Choose a date within the next six months.';
+    } else {
+        $hours = value(practice('hours'));
+        $open = $hours[(int) $date->format('N')] ?? null;
+        if ($hours && !$open) {
+            $errors['date'] = 'We’re closed on ' . $date->format('l') . 's. Choose another day.';
+        } elseif ($open && $open[1] <= '13:00' && $booking['time'] === 'afternoon') {
+            $errors['time'] = 'We close at ' . $open[1] . ' on ' . $date->format('l') . 's. Choose a morning or another day.';
+        }
+    }
+    if (!isset(TIMES_OF_DAY[$booking['time']])) {
+        $errors['time'] = 'Choose a time of day.';
+    }
+    if (!isset(VISIT_FOR[$booking['visit_for']])) {
+        $errors['visit_for'] = 'Tell us who the visit is for.';
+    }
+    if (mb_strlen($booking['name']) < 2) {
+        $errors['name'] = 'Enter your name.';
+    }
+    $digits = preg_replace('/\D/', '', $booking['phone']);
+    if (!preg_match('/^(0\d{9}|(00)?27\d{9})$/', $digits)) {
+        $errors['phone'] = 'Enter a South African number, such as 071 234 5678.';
+    }
+    if ($booking['email'] !== '' && !filter_var($booking['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = 'Check the email address.';
+    }
+    if (!isset(CONTACT_BY[$booking['contact']])) {
+        $errors['contact'] = 'Choose how we should contact you.';
+    } elseif ($booking['contact'] === 'email' && $booking['email'] === '') {
+        $errors['email'] = 'Enter an email address, or choose another way to reach you.';
+    }
+    if (!$booking['consent']) {
+        $errors['consent'] = 'We need your consent to handle this request.';
+    }
+    return $errors;
+}
+
+function booking_message(array $booking): string
+{
+    $lines = [
+        'Treatment' => treatments('booked')[$booking['treatment']]['name'],
+        'Preferred' => (new DateTimeImmutable($booking['date']))->format('l j F Y') . ', ' . mb_strtolower(TIMES_OF_DAY[$booking['time']]),
+        'Visit for' => $booking['visit_for'] === 'me' ? 'The person below' : 'A child or dependant of the person below',
+        'Name'      => $booking['name'],
+        'Phone'     => $booking['phone'],
+        'Email'     => $booking['email'] ?: 'Not given',
+        'Contact by' => CONTACT_BY[$booking['contact']],
+        'Note'      => $booking['note'] ?: 'None',
+    ];
+    $text = "New booking request from the website.\nThis is not confirmed until you have contacted the patient.\n\n";
+    foreach ($lines as $label => $line) {
+        $text .= "$label: $line\n";
+    }
+    return $text . "\nThe patient agreed to the privacy notice on " . date('j F Y \a\t H:i') . ".\n";
+}
+
+function send_booking(array $booking): bool
+{
+    $to = value(practice('booking_to'));
+    $from = value(practice('booking_from'));
+    if (!$to || !$from) {
+        error_log('Booking not sent: set booking_to and booking_from in content/practice.php');
+        return false;
+    }
+    // The treatment stays out of the subject line, where it could show on a locked screen.
+    $headers = [
+        'From' => mb_encode_mimeheader(practice('name') . ' website', 'UTF-8') . " <$from>",
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding' => 'base64',
+    ];
+    if ($booking['email'] !== '') {
+        $headers['Reply-To'] = $booking['email'];
+    }
+    return mail(
+        $to,
+        mb_encode_mimeheader('Booking request from ' . $booking['name'], 'UTF-8'),
+        chunk_split(base64_encode(booking_message($booking))),
+        $headers,
+        '-f' . $from
+    );
+}
+
+/**
+ * Slows down floods from one address. The limit is generous because many
+ * phones on the same mobile network can share an address.
+ */
+function too_many_requests(string $ip): bool
+{
+    $file = sys_get_temp_dir() . '/booking-' . hash('sha256', __DIR__ . $ip);
+    $recent = array_filter(
+        is_file($file) ? file($file, FILE_IGNORE_NEW_LINES) : [],
+        fn (string $time): bool => (int) $time > time() - 3600
+    );
+    if (count($recent) >= 20) {
+        return true;
+    }
+    $recent[] = (string) time();
+    file_put_contents($file, implode("\n", $recent), LOCK_EX);
+    return false;
+}

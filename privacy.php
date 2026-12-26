@@ -1,0 +1,27 @@
+<?php
+require __DIR__ . '/inc/bootstrap.php';
+$title = 'Privacy at ' . practice('name');
+$description = 'What the booking form collects, why, and your rights under POPIA.';
+require __DIR__ . '/inc/header.php';
+?>
+<div class="page-head"><div class="wrap"><h1>Privacy</h1><p>What happens to the details you send through this website.</p></div></div>
+<article class="wrap prose">
+<?php if (practice('draft')): ?>
+  <p><span class="tbc">The practice should review this notice before the site goes live.</span></p>
+<?php endif ?>
+  <h2>What we collect</h2>
+  <p>The booking form asks for your name, contact details, the treatment you want and when you’d like to come. You can add a note. The treatment you choose counts as health information, so we ask for your consent before you send it.</p>
+  <h2>Why we collect it</h2>
+  <p>Only to arrange your visit. We don’t use it for marketing and we don’t sell it. If you’d rather not send it online, you can contact or visit the practice instead.</p>
+  <h2>Where it goes</h2>
+  <p>Your request is emailed to the practice. The website itself doesn’t keep a copy. Our hosting and email provider handles the message on our behalf. Please leave your medical history out of the form and tell the dentist in person.</p>
+  <h2>Cookies</h2>
+  <p>The booking page uses one cookie to protect the form from misuse. It goes when you close your browser. There are no advertising or tracking cookies.</p>
+  <h2>Your rights</h2>
+  <p>Under the Protection of Personal Information Act you can ask to see, correct or delete what we hold about you, withdraw your consent, or object to how we use it. Some patient records must be kept for a period set by law or professional rules.</p>
+<?php if (shows(practice('information_officer'))): ?>
+  <p>Our information officer: <?= field(practice('information_officer')) ?>.</p>
+<?php endif ?>
+  <p>If you’re unhappy with our answer, you can complain to the <a href="https://inforegulator.org.za/">Information Regulator</a>.</p>
+</article>
+<?php require __DIR__ . '/inc/footer.php';

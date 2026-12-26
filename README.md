@@ -1,100 +1,55 @@
-# Thuso Dental — website template
+# Thuso Dental website
 
-A single-page website template for Thuso Dental, built with plain HTML/CSS
-(no build step, no framework) so it can be hosted anywhere, including
-Xneelo shared hosting.
+A small PHP site for Thuso Dental. There is no build step, framework or database, so it runs on ordinary xneelo web hosting. It needs PHP 8.1 or newer.
 
-## Folder structure
+Patients can request a booking for five longer treatments only: scaling, whitening, dentures, restorations and orthodontics. Everything else is presented as walk-in.
 
-```
-thuso-dental/
-├── index.html                        ← the website
-├── contact.php                       ← contact form handler (PHP mail())
-├── README.md
-└── assets/
-    └── images/
-        ├── hero/
-        │   └── hero-placeholder.svg      ← homepage hero image
-        ├── procedures/
-        │   ├── cleaning-checkup.svg
-        │   ├── braces-orthodontics.svg
-        │   ├── fillings-restorations.svg
-        │   ├── root-canal.svg
-        │   ├── tooth-extractions.svg
-        │   └── paediatric-dentistry.svg
-        └── providers/
-            ├── dr-ndivhoniswani-muade.svg
-            └── dr-rotshidzwa-muade.svg
-```
+## Where things are
 
-## Replacing the placeholder graphics with real photos
+| Change this | In this file |
+| --- | --- |
+| Address, phone, hours, dentists, mailboxes | `content/practice.php` |
+| Treatments and which ones can be booked | `content/treatments.php` |
+| Colours and typefaces | `assets/css/theme.css` |
+| Layout | `assets/css/site.css` |
+| Headlines and page text | `index.php`, `treatments.php`, `practice.php`, `privacy.php` |
+| Booking rules and email | `inc/booking.php` |
 
-Every image on the site currently points to a `.svg` illustration in
-`assets/images/...`. To swap in a real photo:
+## Draft and live
 
-1. Add your photo to the matching folder (`hero`, `procedures`, or
-   `providers`) — JPG or PNG both work. Recommended sizes:
-   - **Hero image:** portrait, roughly 960×1200px (4:5 ratio)
-   - **Procedure photos:** landscape, roughly 800×600px (4:3 ratio)
-   - **Provider photos:** square, roughly 800×800px (1:1 ratio)
-2. Open `index.html` and find the matching `<img src="...">` tag — a quick
-   search (Ctrl/Cmd+F) for the filename (e.g. `cleaning-checkup.svg`) will
-   take you straight to it.
-3. Update the `src` attribute to point at your new file, e.g.:
-   ```html
-   <!-- before -->
-   <img src="assets/images/procedures/cleaning-checkup.svg" alt="Routine check-up and cleaning" ...>
-   <!-- after -->
-   <img src="assets/images/procedures/cleaning-checkup.jpg" alt="Routine check-up and cleaning" ...>
-   ```
-4. It's fine to leave any image as the placeholder SVG for now — the site
-   will keep working, it just won't have a real photo there yet.
+Details nobody has checked are wrapped in `unconfirmed(...)`. In draft mode they show with a dotted highlight. In live mode they are left out, so an unchecked address or phone number can't be published by accident.
 
-Note on sourcing photos: if you buy or download stock photography, make
-sure the license covers commercial/business website use before publishing.
-Free, commercial-use-friendly sources include Unsplash and Pexels.
+`php tools/check.php` lists what is still open.
 
-## Setting up the contact form (Xneelo hosting)
-
-`contact.php` uses PHP's built-in `mail()` function, which works on Xneelo
-shared hosting without any extra setup.
-
-1. Upload the whole folder (including `contact.php`) to your Xneelo
-   hosting, in the same directory as `index.html`.
-2. In your Xneelo cPanel / email manager, create a mailbox on your domain
-   to receive enquiries (e.g. `bookings@thusodental.co.za`).
-3. Open `contact.php` and update:
-   - `$recipient` — the mailbox you just created
-   - `$fromAddress` — an address on your own domain (this improves
-     deliverability; mail "from" your own domain is less likely to be
-     flagged as spam than mail from an unrelated address)
-4. Update the phone number in `index.html` (search for `555-0148`) with
-   your real business number.
-
-If `mail()` ever proves unreliable on your hosting plan, the more robust
-alternative is sending via SMTP with your mailbox credentials (e.g. using
-PHPMailer) — worth switching to if messages aren't arriving.
-
-## Publishing to GitHub
+## Look at it locally
 
 ```bash
-cd thuso-dental
-git init
-git add .
-git commit -m "Initial commit: Thuso Dental website"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<repo-name>.git
-git push -u origin main
+php -S localhost:8000
 ```
 
-If you want to host the site itself via GitHub Pages, note that GitHub
-Pages does **not** run PHP — the contact form's `contact.php` will not
-work there. GitHub Pages is fine for browsing/sharing the static design,
-but for the live site with a working contact form, host on Xneelo (or
-any host that supports PHP).
+`php tools/build-preview.php preview-folder` writes a plain HTML copy to show someone. Its booking form sends nothing.
 
-## Editing the rest of the content
+## Going live on xneelo
 
-Everything else — practice name, address, hours, service descriptions,
-dentist bios, and the testimonial — is plain text inside `index.html`.
-Open it in any text editor and search for the text you want to change.
+1. Register the domain and hosting, and choose PHP 8.3 or newer in the control panel.
+2. Create two mailboxes on the domain, one to receive bookings and one to send from.
+3. Fill in `content/practice.php`, including `booking_to`, `booking_from` and `url`, then set `draft` to `false`.
+4. Have the practice read the treatment text and the privacy notice.
+5. Upload everything except `.git`, `tools` and `README.md` to the site's public folder. Include the `.htaccess` files, which file managers often hide.
+6. Once the SSL certificate works, turn on the HTTPS lines in `.htaccess`.
+7. Send a test booking and check that it arrives, including in the spam folder. If it doesn't, ask xneelo support about sending mail from PHP.
+
+## Content rules for dentists
+
+HPCSA rules forbid canvassing and touting. Leave out testimonials, star ratings, discounts, guarantees and words like "best". Use patient photos only with written consent.
+
+## Booking requests
+
+A request is emailed and not stored on the server. The practice contacts the patient to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
+
+## Using this for another business
+
+1. Copy the repository and replace the two files in `content/`.
+2. Give it its own colours, typefaces and `assets/images/icon.svg`.
+3. Replace `inc/cloth.php`. The cloth drawing belongs to Thuso Dental, and the next business needs a picture of its own.
+4. Rewrite the page text and check which advertising rules apply to that profession.

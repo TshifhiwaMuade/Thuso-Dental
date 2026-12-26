@@ -1,0 +1,20 @@
+/* The look of this practice. Change this file to give the next site its own. */
+@font-face{font-family:Anybody;src:url(../fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --display:Anybody,"Arial Narrow",Arial,sans-serif;
+  --body:"Instrument Sans",Arial,sans-serif;
+
+  /* Colours of the cloth, each with the text colour that reads on it */
+  --yellow:#ffc93c; --on-yellow:#1f1f7a;
+  --indigo:#1f1f7a; --on-indigo:#fff;
+  --pink:#d4205f;   --on-pink:#fff;
+  --teal:#5fd3c4;   --on-teal:#1f1f7a;
+  --orange:#ff8f45; --on-orange:#1f1f7a;
+  --white:#fff;     --on-white:#1f1f7a;
+
+  --ink:#1b1b4b;
+  --rule:#c9c9e2;
+}

@@ -1,0 +1,68 @@
+<?php
+/**
+ * 'booked' treatments can be requested online. 'walkin' ones cannot.
+ * 'cloth' is the band colour, defined in assets/css/theme.css.
+ */
+return [
+    'booked' => [
+        'scaling' => [
+            'name'  => 'Scaling and polishing',
+            'short' => 'Scaling',
+            'cloth' => 'teal',
+            'line'  => 'Hardened tartar removed from above and below the gum line.',
+            'what'  => 'Tartar is plaque that has hardened. Brushing can’t shift it, and it irritates the gums until they bleed. We loosen it with an ultrasonic scaler and hand instruments, then polish the teeth smooth.',
+            'visit' => 'Heavy build-up is sometimes cleaned over more than one visit. If your gums are tender, ask about numbing.',
+            'prep'  => 'Tell us if you take blood thinners, have a heart condition or have been told to take antibiotics before dental work.',
+            'after' => 'Teeth can feel sensitive to cold for a few days, and gums may bleed a little when you brush. Keep brushing gently.',
+        ],
+        'teeth-whitening' => [
+            'name'  => 'Teeth whitening',
+            'short' => 'Whitening',
+            'cloth' => 'white',
+            'line'  => 'Lightens natural teeth that have stained or darkened.',
+            'what'  => 'A peroxide gel lightens the colour of natural enamel. We examine your teeth first, because decay or gum disease needs treating before any whitening.',
+            'visit' => 'We cover your gums to protect them, apply the gel and check the shade as we go. How far teeth lighten differs from person to person.',
+            'prep'  => 'Whitening doesn’t change the colour of fillings, crowns or dentures. Tell us about any you have in front, and if you are pregnant or breastfeeding.',
+            'after' => 'Some sensitivity is common and usually settles within days. Go easy on coffee, tea, red wine and tobacco afterwards.',
+        ],
+        'dentures' => [
+            'name'  => 'Dentures',
+            'short' => 'Dentures',
+            'cloth' => 'pink',
+            'line'  => 'Full or partial sets made to fit, plus relines and repairs.',
+            'what'  => 'Dentures replace some or all of your teeth. They are made from moulds of your mouth and adjusted until your bite is comfortable.',
+            'visit' => 'New dentures take several appointments: moulds, bite, a try-in and the final fitting. We’ll set out the dates with you at the first one.',
+            'prep'  => 'Bring any dentures you have now, even broken ones. If teeth have to come out first, we’ll plan the healing time.',
+            'after' => 'Expect a few weeks to get used to eating and speaking. Come back if there’s a sore spot, and please don’t file the denture yourself.',
+        ],
+        'restorations' => [
+            'name'  => 'Restorations',
+            'short' => 'Restorations',
+            'cloth' => 'indigo',
+            'line'  => 'Fillings, crowns and bridges for damaged or missing teeth.',
+            'what'  => 'A restoration rebuilds a tooth that is decayed, cracked or worn. Small damage usually takes a filling. A weak tooth may need a crown, and a bridge can close a gap.',
+            'visit' => 'We numb the tooth, clean out the damage and rebuild it. Crowns and bridges usually need a second visit to fit the finished piece.',
+            'prep'  => 'If the tooth hurts now, don’t wait for a booking. Walk in and let us look at it.',
+            'after' => 'Wait for the numbness to wear off before you eat, so you don’t bite your cheek. If your bite feels high, come back for an adjustment.',
+        ],
+        'orthodontics' => [
+            'name'  => 'Orthodontics',
+            'short' => 'Orthodontics',
+            'cloth' => 'orange',
+            'line'  => 'Braces and alignment for children, teenagers and adults.',
+            'what'  => 'Braces move teeth slowly into a better position, which can make them easier to clean and improve the way you bite.',
+            'visit' => 'The first appointment is an assessment. We examine the bite, take any records we need and talk through the options, the likely length of treatment and the cost.',
+            'prep'  => 'Have decay treated first. For someone under 18, a parent or guardian needs to come along.',
+            'after' => 'Braces need regular adjustment visits, careful brushing and, once they come off, a retainer to hold the result.',
+        ],
+    ],
+
+    'walkin' => [
+        ['Toothache', 'Come in as soon as you can. We’ll find the cause and explain what it needs.'],
+        ['Check-ups', 'An examination of your teeth and gums, for any age.'],
+        ['Extractions', 'For teeth that can’t be saved. If a removal will be complicated, we’ll plan it with you.'],
+        ['Children’s visits', 'First check-ups, sore teeth and advice on brushing.'],
+        ['Broken or knocked-out teeth', 'Come straight in. Hold a knocked-out tooth by the white part, don’t scrub it, and carry it in milk.'],
+        ['Root canal assessment', 'We’ll check whether the tooth can be saved and arrange treatment from there.'],
+    ],
+];
