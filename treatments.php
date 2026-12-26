@@ -18,7 +18,7 @@ require __DIR__ . '/inc/header.php';
 </div>
 
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
-<section class="treatment <?= e($treatment['cloth']) ?>" id="<?= e($slug) ?>">
+<section class="treatment" style="--band:var(--<?= e($treatment['cloth']) ?>)" id="<?= e($slug) ?>">
   <div class="wrap">
     <div class="treatment-lead">
       <h2><?= e($treatment['name']) ?></h2>

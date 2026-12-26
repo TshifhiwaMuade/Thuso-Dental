@@ -17,7 +17,7 @@ Patients can request a booking for five longer treatments only: scaling, whiteni
 
 ## Draft and live
 
-Details nobody has checked are wrapped in `unconfirmed(...)`. In draft mode they show with a dotted highlight. In live mode they are left out, so an unchecked address or phone number can't be published by accident.
+Details nobody has checked are wrapped in `unconfirmed(...)`. In draft mode they show with a dotted outline. In live mode they are left out, so an unchecked address or phone number can't be published by accident.
 
 `php tools/check.php` lists what is still open.
 

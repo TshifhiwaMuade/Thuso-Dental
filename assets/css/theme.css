@@ -7,14 +7,14 @@
   --display:Anybody,"Arial Narrow",Arial,sans-serif;
   --body:"Instrument Sans",Arial,sans-serif;
 
-  /* Colours of the cloth, each with the text colour that reads on it */
-  --yellow:#ffc93c; --on-yellow:#1f1f7a;
-  --indigo:#1f1f7a; --on-indigo:#fff;
-  --pink:#d4205f;   --on-pink:#fff;
-  --teal:#5fd3c4;   --on-teal:#1f1f7a;
-  --orange:#ff8f45; --on-orange:#1f1f7a;
-  --white:#fff;     --on-white:#1f1f7a;
+  /* Page ground, then the colours of the cloth, each with the text colour that reads on it */
+  --ground:#eaf0f7; --on-ground:#14294b;
+  --navy:#14294b;   --on-navy:#fff;
+  --blue:#2f5c96;   --on-blue:#fff;
+  --sky:#c3d5e9;    --on-sky:#14294b;
+  --red:#b3202f;    --on-red:#fff;
+  --white:#fff;     --on-white:#14294b;
 
-  --ink:#1b1b4b;
-  --rule:#c9c9e2;
+  --ink:#14294b;
+  --rule:#c3ccd9;
 }

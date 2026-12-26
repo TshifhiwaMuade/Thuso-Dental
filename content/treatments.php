@@ -8,7 +8,7 @@ return [
         'scaling' => [
             'name'  => 'Scaling and polishing',
             'short' => 'Scaling',
-            'cloth' => 'teal',
+            'cloth' => 'sky',
             'line'  => 'Hardened tartar removed from above and below the gum line.',
             'what'  => 'Tartar is plaque that has hardened. Brushing can’t shift it, and it irritates the gums until they bleed. We loosen it with an ultrasonic scaler and hand instruments, then polish the teeth smooth.',
             'visit' => 'Heavy build-up is sometimes cleaned over more than one visit. If your gums are tender, ask about numbing.',
@@ -28,7 +28,7 @@ return [
         'dentures' => [
             'name'  => 'Dentures',
             'short' => 'Dentures',
-            'cloth' => 'pink',
+            'cloth' => 'red',
             'line'  => 'Full or partial sets made to fit, plus relines and repairs.',
             'what'  => 'Dentures replace some or all of your teeth. They are made from moulds of your mouth and adjusted until your bite is comfortable.',
             'visit' => 'New dentures take several appointments: moulds, bite, a try-in and the final fitting. We’ll set out the dates with you at the first one.',
@@ -38,7 +38,7 @@ return [
         'restorations' => [
             'name'  => 'Restorations',
             'short' => 'Restorations',
-            'cloth' => 'indigo',
+            'cloth' => 'navy',
             'line'  => 'Fillings, crowns and bridges for damaged or missing teeth.',
             'what'  => 'A restoration rebuilds a tooth that is decayed, cracked or worn. Small damage usually takes a filling. A weak tooth may need a crown, and a bridge can close a gap.',
             'visit' => 'We numb the tooth, clean out the damage and rebuild it. Crowns and bridges usually need a second visit to fit the finished piece.',
@@ -48,7 +48,7 @@ return [
         'orthodontics' => [
             'name'  => 'Orthodontics',
             'short' => 'Orthodontics',
-            'cloth' => 'orange',
+            'cloth' => 'blue',
             'line'  => 'Braces and alignment for children, teenagers and adults.',
             'what'  => 'Braces move teeth slowly into a better position, which can make them easier to clean and improve the way you bite.',
             'visit' => 'The first appointment is an assessment. We examine the bite, take any records we need and talk through the options, the likely length of treatment and the cost.',

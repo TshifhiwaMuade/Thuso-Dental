@@ -7,12 +7,12 @@
 function cloth(string $id, int $width, int $sag, int $band, int $textSize): string
 {
     $threads = [
-        [['pink', 5], ['yellow', 4], ['indigo', 12], ['white', 4]],
-        [['indigo', 9], ['yellow', 5], ['pink', 5]],
-        [['yellow', 6], ['indigo', 9], ['teal', 5]],
-        [['orange', 5], ['yellow', 5], ['white', 4]],
-        [['white', 5], ['pink', 9], ['yellow', 5]],
-        [['indigo', 14], ['yellow', 5], ['pink', 8]],
+        [['red', 5], ['white', 4], ['navy', 12], ['white', 4]],
+        [['navy', 9], ['white', 5], ['red', 5]],
+        [['red', 5], ['navy', 9], ['sky', 5]],
+        [['white', 5], ['blue', 6], ['white', 4]],
+        [['white', 5], ['red', 7], ['white', 5]],
+        [['navy', 14], ['white', 5], ['red', 8]],
     ];
     $curve = fn (float $y): string => "M0 $y Q" . ($width / 2) . ' ' . ($y + 2 * $sag) . " $width $y";
     $shape = fn (float $y, float $h): string => $curve($y) . " V" . ($y + $h) . ' Q' . ($width / 2) . ' ' . ($y + $h + 2 * $sag) . ' 0 ' . ($y + $h) . 'Z';
@@ -45,7 +45,7 @@ function cloth(string $id, int $width, int $sag, int $band, int $textSize): stri
         $hem = $y + 4 * $sag * $t * (1 - $t);
         $fringe .= "M$x " . round($hem - 1, 1) . 'v' . (13 + ($x * 7) % 6);
     }
-    $svg .= "<path d=\"$fringe\" stroke=\"var(--indigo)\" stroke-width=\"2.5\"/>";
+    $svg .= "<path d=\"$fringe\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/>";
 
     // Soft vertical folds.
     $folds = '';
