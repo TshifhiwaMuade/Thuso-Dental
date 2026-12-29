@@ -24,6 +24,9 @@ require __DIR__ . '/inc/header.php';
       <h2><?= e($treatment['name']) ?></h2>
       <p><?= e($treatment['what']) ?></p>
       <a class="button" href="book.php?for=<?= e($slug) ?>">Book <?= e(mb_strtolower($treatment['short'])) ?></a>
+<?php if (isset($treatment['photo'])): ?>
+      <img src="<?= e($treatment['photo']['file']) ?>" alt="<?= e($treatment['photo']['alt']) ?>" width="400" height="267" loading="lazy">
+<?php endif ?>
     </div>
     <dl>
       <dt>At the visit</dt><dd><?= e($treatment['visit']) ?></dd>

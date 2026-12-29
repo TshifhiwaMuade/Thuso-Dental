@@ -49,6 +49,7 @@ return [
             'name'  => 'Orthodontics',
             'short' => 'Orthodontics',
             'cloth' => 'blue',
+            'photo' => ['file' => 'assets/images/photos/braces-model.jpg', 'alt' => 'A model of teeth with metal braces, on the counter at the practice'],
             'line'  => 'Braces and alignment for children, teenagers and adults.',
             'what'  => 'Braces move teeth slowly into a better position, which can make them easier to clean and improve the way you bite.',
             'visit' => 'The first appointment is an assessment. We examine the bite, take any records we need and talk through the options, the likely length of treatment and the cost.',

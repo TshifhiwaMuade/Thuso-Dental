@@ -116,6 +116,9 @@ function hours_table(): string
     foreach (hours_by_range() as $days => $times) {
         $rows .= '<div><dt>' . e($days) . '</dt><dd>' . e($times) . '</dd></div>';
     }
+    if (!practice('open_on_public_holidays')) {
+        $rows .= '<div><dt>Public holidays</dt><dd>Closed</dd></div>';
+    }
     return "<dl class=\"$class\">$rows</dl>";
 }
 

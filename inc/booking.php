@@ -1,6 +1,8 @@
 <?php
 /** Checks and sends booking requests. Nothing is stored on the server. */
 
+require __DIR__ . '/holidays.php';
+
 const TIMES_OF_DAY = ['morning' => 'Morning', 'afternoon' => 'Afternoon', 'any' => 'Any time'];
 const VISIT_FOR = ['me' => 'Me', 'other' => 'My child or someone I look after'];
 const CONTACT_BY = ['call' => 'Phone call', 'whatsapp' => 'WhatsApp', 'email' => 'Email'];
@@ -50,6 +52,10 @@ function booking_errors(array $booking, DateTimeImmutable $today): array
         $open = $hours[(int) $date->format('N')] ?? null;
         if ($hours && !$open) {
             $errors['date'] = 'We’re closed on ' . $date->format('l') . 's. Choose another day.';
+        } elseif (!practice('open_on_public_holidays') && is_public_holiday($date)) {
+            $errors['date'] = 'We’re closed on ' . $date->format('j F') . ', a public holiday. Choose another day.';
+        } elseif (in_array($booking['date'], practice('closed_dates'), true)) {
+            $errors['date'] = 'We’re closed on ' . $date->format('j F') . '. Choose another day.';
         } elseif ($open && $open[1] <= '13:00' && $booking['time'] === 'afternoon') {
             $errors['time'] = 'We close at ' . $open[1] . ' on ' . $date->format('l') . 's. Choose a morning or another day.';
         }

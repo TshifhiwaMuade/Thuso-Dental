@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
 $title = 'About ' . practice('name');
-$description = 'The dentists, opening hours, address, payment and what to bring to ' . practice('name') . '.';
+$description = 'The team, opening hours, address, payment and what to bring to ' . practice('name') . '.';
 require __DIR__ . '/inc/header.php';
 ?>
 <div class="page-head">
@@ -12,8 +12,8 @@ require __DIR__ . '/inc/header.php';
 </div>
 
 <section class="wrap people">
-  <div class="people-intro"><h2>Your dentists</h2></div>
-  <?php require __DIR__ . '/inc/team.php' ?>
+  <div class="people-intro"><h2>Who you’ll see</h2></div>
+  <?php $photo = 'practice'; require __DIR__ . '/inc/team.php' ?>
 </section>
 
 <section class="visit" id="hours">

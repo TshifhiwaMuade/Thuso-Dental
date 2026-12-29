@@ -12,41 +12,51 @@
 return [
     'draft' => true,
 
-    'name'     => 'Thuso Dental',
+    'name'     => 'Thuso Dental Services',
+    'tagline'  => 'Smile with pride and talk with confidence.',
     'url'      => unconfirmed(null, 'domain name'),
     'summary'  => 'A family dental practice. Walk in for most things, and book ahead for scaling, whitening, dentures, restorations and orthodontics.',
-    'town'     => unconfirmed('Thohoyandou', 'town'),
-    'address'  => unconfirmed('12 Church Street, Thohoyandou, Limpopo', 'street address'),
-    'phone'    => unconfirmed(null, 'phone number'),      // e.g. '015 000 0000'
-    'whatsapp' => unconfirmed(null, 'WhatsApp number'),   // e.g. '071 000 0000'
-    'email'    => unconfirmed(null, 'email address'),
+    'town'     => 'Rustenburg',
+    'address'  => '28 Fatima Bhayat Street, Rustenburg, 0300',
+    'phone'    => '079 242 7343',
+    'whatsapp' => unconfirmed('079 242 7343', 'WhatsApp number'),
+    'email'    => 'thusodental@yahoo.com',
     'facebook' => unconfirmed(null, 'Facebook page'),     // full https:// address
 
     // 1 = Monday ... 7 = Sunday. null means closed.
-    'hours' => unconfirmed([
+    'hours' => [
         1 => ['08:00', '17:00'],
         2 => ['08:00', '17:00'],
         3 => ['08:00', '17:00'],
         4 => ['08:00', '17:00'],
         5 => ['08:00', '17:00'],
-        6 => ['08:00', '12:00'],
+        6 => ['08:00', '13:00'],
         7 => null,
-    ], 'opening hours'),
+    ],
+    'open_on_public_holidays' => false,
+    // Any other days the practice is closed, as 'YYYY-MM-DD'. Add one-off public holidays, such as election days, here.
+    'closed_dates' => [],
 
+    // The two photos show the team in the order listed below, left to right.
+    'team_photos' => [
+        'home'     => 'assets/images/photos/doctors.jpg',
+        'practice' => 'assets/images/photos/doctors-surgery.jpg',
+    ],
     'team' => [
         [
-            'name'  => 'Dr Ndivhoniswani E. Muade',
-            'role'  => 'Head dentist',
-            'bio'   => unconfirmed('General dentistry, root canal treatment and restorative work.', 'biography'),
-            'reg'   => unconfirmed(null, 'qualifications and HPCSA number'),
-            'photo' => unconfirmed(null, 'portrait photo'),  // e.g. 'assets/images/team/n-muade.jpg'
+            'name'           => 'Dr Rotshidzwa Muade',
+            'role'           => 'Dentist',
+            'qualifications' => 'BDS (SMU)',
+            'hpcsa'          => unconfirmed(null, 'HPCSA number'),
+            'bio'            => unconfirmed(null, 'short biography'),
         ],
         [
-            'name'  => unconfirmed('Dr Rotshidzwa Muade', 'spelling of name'),
-            'role'  => 'Dentist',
-            'bio'   => unconfirmed('Check-ups, fillings, orthodontics and children’s dentistry.', 'biography'),
-            'reg'   => unconfirmed(null, 'qualifications and HPCSA number'),
-            'photo' => unconfirmed(null, 'portrait photo'),
+            // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.
+            'name'           => 'Dr Ndivhoniswani Elphus Muade',
+            'role'           => unconfirmed(null, 'professional title'),
+            'qualifications' => 'BDT (MEDUNSA), MPhil (Stell), MSc Med (Wits), PhD (UKZN)',
+            'hpcsa'          => unconfirmed(null, 'HPCSA number'),
+            'bio'            => unconfirmed(null, 'short biography'),
         ],
     ],
 
@@ -54,7 +64,7 @@ return [
     'payment'      => unconfirmed(null, 'ways to pay'),
     'access'       => unconfirmed(null, 'parking and wheelchair access'),
 
-    // Where booking requests are sent. Both must be mailboxes on the site's own domain.
+    // Where booking requests are sent. The sending address must be on the site's own domain.
     'booking_to'   => unconfirmed(null, 'mailbox for booking requests'),
     'booking_from' => unconfirmed(null, 'sending address'),
     'reply_time'   => unconfirmed('one working day', 'reply time'),

@@ -56,9 +56,10 @@ require __DIR__ . '/inc/header.php';
   <div class="people-intro">
     <h2>Thuso means help</h2>
     <p>That’s the job, whether you’ve come with a sore tooth or a plan for braces. We’ll tell you what we see and what your choices are.</p>
+    <p class="tagline"><?= e(practice('tagline')) ?></p>
     <p><a href="practice.php">Meet the practice</a></p>
   </div>
-  <?php require __DIR__ . '/inc/team.php' ?>
+  <?php $photo = 'home'; require __DIR__ . '/inc/team.php' ?>
 </section>
 
 <section class="visit">

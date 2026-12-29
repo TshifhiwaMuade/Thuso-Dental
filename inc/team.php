@@ -1,13 +1,14 @@
-<ul class="team">
-<?php foreach (practice('team') as $person): $photo = value($person['photo']); ?>
-  <li>
-    <?php if ($photo): ?><img src="<?= e($photo) ?>" alt="<?= e((string) value($person['name'])) ?>" loading="lazy"><?php elseif (practice('draft')): ?><div class="photo-space"><span class="tbc">portrait photo to come</span></div><?php endif ?>
-
-    <h3><?= field($person['name']) ?></h3>
-    <p class="role"><?= field($person['role']) ?></p>
-<?php foreach (['bio', 'reg'] as $detail): if (shows($person[$detail])): ?>
-    <p><?= field($person[$detail]) ?></p>
+<?php /** Expects $photo, a key of 'team_photos'. */ ?>
+<div class="team">
+  <img src="<?= e(practice('team_photos')[$photo]) ?>" alt="<?= e(implode(' and ', array_map(fn (array $person): string => (string) value($person['name']), practice('team')))) ?> in the surgery" width="1600" height="1000">
+  <ul>
+<?php foreach (practice('team') as $person): ?>
+    <li>
+      <h3><?= field($person['name']) ?></h3>
+<?php foreach (['role', 'qualifications', 'hpcsa', 'bio'] as $detail): if (shows($person[$detail])): ?>
+      <p class="<?= $detail ?>"><?= field($person[$detail]) ?></p>
 <?php endif; endforeach ?>
-  </li>
+    </li>
 <?php endforeach ?>
-</ul>
+  </ul>
+</div>

@@ -8,13 +8,13 @@
   --body:"Instrument Sans",Arial,sans-serif;
 
   /* Page ground, then the colours of the cloth, each with the text colour that reads on it */
-  --ground:#eaf0f7; --on-ground:#14294b;
-  --navy:#14294b;   --on-navy:#fff;
+  --ground:#eaf0f7; --on-ground:#19375a;
+  --navy:#19375a;   --on-navy:#fff;
   --blue:#2f5c96;   --on-blue:#fff;
-  --sky:#c3d5e9;    --on-sky:#14294b;
+  --sky:#c3d5e9;    --on-sky:#19375a;
   --red:#b3202f;    --on-red:#fff;
-  --white:#fff;     --on-white:#14294b;
+  --white:#fff;     --on-white:#19375a;
 
-  --ink:#14294b;
+  --ink:#19375a;
   --rule:#c3ccd9;
 }

@@ -8,7 +8,7 @@ Patients can request a booking for five longer treatments only: scaling, whiteni
 
 | Change this | In this file |
 | --- | --- |
-| Address, phone, hours, dentists, mailboxes | `content/practice.php` |
+| Address, phone, hours, team, photos, mailboxes | `content/practice.php` |
 | Treatments and which ones can be booked | `content/treatments.php` |
 | Colours and typefaces | `assets/css/theme.css` |
 | Layout | `assets/css/site.css` |
@@ -50,6 +50,6 @@ A request is emailed and not stored on the server. The practice contacts the pat
 ## Using this for another business
 
 1. Copy the repository and replace the two files in `content/`.
-2. Give it its own colours, typefaces and `assets/images/icon.svg`.
+2. Give it its own colours, typefaces and the `logo.png` and `icon.png` files in `assets/images`.
 3. Replace `inc/cloth.php`. The cloth drawing belongs to Thuso Dental, and the next business needs a picture of its own.
 4. Rewrite the page text and check which advertising rules apply to that profession.
