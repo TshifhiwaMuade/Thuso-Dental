@@ -20,6 +20,15 @@ $site_url = value(practice('url'));
 <?php if ($site_url): ?>
 <link rel="canonical" href="<?= e(rtrim($site_url, '/') . ($page === 'index' ? '/' : "/$page.php")) ?>">
 <?php endif ?>
+<meta property="og:type" content="website">
+<meta property="og:title" content="<?= e($title) ?>">
+<meta property="og:description" content="<?= e($description) ?>">
+<?php if ($site_url): ?>
+<meta property="og:image" content="<?= e(rtrim($site_url, '/') . '/' . practice('team_photos')['home']) ?>">
+<?php endif ?>
+<?php if ($page === 'index'): ?>
+<script type="application/ld+json"><?= structured_data() ?></script>
+<?php endif ?>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/images/icon.png" type="image/png">
 <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>

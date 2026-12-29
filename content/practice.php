@@ -15,7 +15,7 @@ return [
     'name'     => 'Thuso Dental Services',
     'tagline'  => 'Smile with pride and talk with confidence.',
     'url'      => unconfirmed(null, 'domain name'),
-    'summary'  => 'A family dental practice. Walk in for most things, and book ahead for scaling, whitening, dentures, restorations and orthodontics.',
+    'summary'  => 'A family dental practice in Rustenburg for check-ups, toothache, fillings, extractions, scaling, whitening, dentures and orthodontics.',
     'town'     => 'Rustenburg',
     'address'  => '28 Fatima Bhayat Street, Rustenburg, 0300',
     'phone'    => '079 242 7343',
@@ -37,14 +37,14 @@ return [
     // Any other days the practice is closed, as 'YYYY-MM-DD'. Add one-off public holidays, such as election days, here.
     'closed_dates' => [],
 
-    // The two photos show the team in the order listed below, left to right.
     'team_photos' => [
-        'home'     => 'assets/images/photos/doctors.jpg',
-        'practice' => 'assets/images/photos/doctors-surgery.jpg',
+        'home'     => 'assets/images/photos/doctors-surgery.jpg',
+        'practice' => 'assets/images/photos/doctors.jpg',
     ],
     'team' => [
         [
             'name'           => 'Dr Rotshidzwa Muade',
+            'photo'          => 'assets/images/photos/rotshidzwa-muade.jpg',
             'role'           => 'Dentist',
             'qualifications' => 'BDS (SMU)',
             'hpcsa'          => unconfirmed(null, 'HPCSA number'),
@@ -53,6 +53,7 @@ return [
         [
             // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.
             'name'           => 'Dr Ndivhoniswani Elphus Muade',
+            'photo'          => 'assets/images/photos/ndivhoniswani-muade.jpg',
             'role'           => unconfirmed(null, 'professional title'),
             'qualifications' => 'BDT (MEDUNSA), MPhil (Stell), MSc Med (Wits), PhD (UKZN)',
             'hpcsa'          => unconfirmed(null, 'HPCSA number'),

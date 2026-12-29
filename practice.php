@@ -4,27 +4,30 @@ $title = 'About ' . practice('name');
 $description = 'The team, opening hours, address, payment and what to bring to ' . practice('name') . '.';
 require __DIR__ . '/inc/header.php';
 ?>
-<div class="page-head">
+<div class="page-head with-photo">
   <div class="wrap">
+    <div>
     <h1>The practice</h1>
     <p><?= shows(practice('town')) ? 'A family dental practice in ' . field(practice('town')) . '.' : 'A family dental practice.' ?> We treat children, adults and grandparents.</p>
+    </div>
+    <img src="<?= e(practice('team_photos')['practice']) ?>" alt="Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery" width="1600" height="1000">
   </div>
 </div>
 
 <section class="wrap people">
-  <div class="people-intro"><h2>Who you’ll see</h2></div>
-  <?php $photo = 'practice'; require __DIR__ . '/inc/team.php' ?>
+  <h2>Who you’ll see</h2>
+  <?php require __DIR__ . '/inc/team.php' ?>
 </section>
 
 <section class="visit" id="hours">
   <div class="wrap visit-grid">
     <div>
       <h2>Hours and address</h2>
-<?php if (shows(practice('address'))): $address = value(practice('address')); ?>
+<?php if (shows(practice('address'))): ?>
       <p class="large"><?= field(practice('address')) ?></p>
-<?php if ($address): ?>
-      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=<?= rawurlencode(practice('name') . ', ' . $address) ?>">Open in Google Maps</a></p>
-<?php endif; endif ?>
+      <?= map_link() ?>
+
+<?php endif ?>
 <?php if (shows(practice('access'))): ?>
       <p><?= field(practice('access')) ?></p>
 <?php endif ?>

@@ -7,49 +7,18 @@ require __DIR__ . '/inc/header.php';
 ?>
 <section class="hero">
   <div class="hero-text">
-    <h1><span>Walk in for most things.</span> <span>Book the long ones.</span></h1>
-    <p>Some treatments need a good stretch of time in the chair. Book those and we’ll keep the time for you, so everyone waits less.</p>
-    <p class="actions"><a class="button" href="book.php">Book a visit</a> <a class="button quiet" href="#which">Do I need to book?</a></p>
+    <h1>Dental care for the whole family<?= $town ? ' in ' . field(practice('town')) : '' ?></h1>
+    <p>From a child’s first check-up to a full set of dentures, <?= e(practice('name')) ?> looks after teeth and gums at every age.</p>
+    <p class="actions">
+<?php if (value(practice('phone'))): ?>
+      <a class="button" href="tel:+<?= e(international(value(practice('phone')))) ?>">Call <?= e(value(practice('phone'))) ?></a>
+<?php endif ?>
+      <a class="button quiet" href="treatments.php">See our treatments</a>
+    </p>
   </div>
-  <?= cloth('wide', 1440, 150, 66, 30) ?>
-  <?= cloth('narrow', 480, 44, 52, 23) ?>
-</section>
-
-<section class="which wrap" id="which">
-  <h2>Do I need to book?</h2>
-  <div class="which-grid">
-    <div class="walkin">
-      <h3>No, come in</h3>
-      <p>We see walk-in patients during opening hours.</p>
-      <ul class="threads">
-<?php foreach (treatments('walkin') as [$name]): ?>
-        <li><?= e($name) ?></li>
-<?php endforeach ?>
-      </ul>
-      <p><a href="treatments.php#walk-in">More about walk-in visits</a></p>
-    </div>
-    <div class="booked">
-      <h3>Yes, book these five</h3>
-      <p>Choose one to send a booking request.</p>
-      <ul class="bands">
-<?php foreach (treatments('booked') as $slug => $treatment): ?>
-        <li><a class="band <?= e($treatment['cloth']) ?>" href="book.php?for=<?= e($slug) ?>"><strong><?= e($treatment['name']) ?></strong><span><?= e($treatment['line']) ?></span></a></li>
-<?php endforeach ?>
-      </ul>
-      <p><a href="treatments.php">What happens at each one</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="steps">
-  <div class="wrap">
-    <h2>How booking works</h2>
-    <ol>
-      <li><h3>You send a request</h3><p>Pick the treatment, a date and a time of day that suits you.</p></li>
-      <li><h3>We contact you</h3><p><?= shows(practice('reply_time')) ? 'Within ' . field(practice('reply_time')) . ' we agree' : 'We agree' ?> on an exact time. Nothing is fixed until then.</p></li>
-      <li><h3>The chair is yours</h3><p>That time is set aside for your treatment.</p></li>
-    </ol>
-  </div>
+  <img src="<?= e(practice('team_photos')['home']) ?>" alt="Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade smiling beside the dental chair" width="1600" height="1000">
+  <?= cloth('wide', 1440, 84, .62) ?>
+  <?= cloth('narrow', 480, 34, .46) ?>
 </section>
 
 <section class="wrap people">
@@ -57,21 +26,54 @@ require __DIR__ . '/inc/header.php';
     <h2>Thuso means help</h2>
     <p>That’s the job, whether you’ve come with a sore tooth or a plan for braces. We’ll tell you what we see and what your choices are.</p>
     <p class="tagline"><?= e(practice('tagline')) ?></p>
-    <p><a href="practice.php">Meet the practice</a></p>
+    <p><a href="practice.php">More about the practice</a></p>
   </div>
-  <?php $photo = 'home'; require __DIR__ . '/inc/team.php' ?>
+  <?php require __DIR__ . '/inc/team.php' ?>
+</section>
+
+<section class="care">
+  <div class="wrap">
+    <h2>What we can help you with</h2>
+    <div class="care-grid">
+<?php foreach (treatments('groups') as $group => $links): ?>
+      <div>
+        <h3><?= e($group) ?></h3>
+        <ul>
+<?php foreach ($links as $anchor => $label): ?>
+          <li><a href="treatments.php#<?= e($anchor) ?>"><?= e($label) ?></a></li>
+<?php endforeach ?>
+        </ul>
+      </div>
+<?php endforeach ?>
+    </div>
+  </div>
+</section>
+
+<section class="wrap coming">
+  <h2>Coming to see us</h2>
+  <div>
+    <h3>Most visits need no booking</h3>
+    <p>For toothache, check-ups, extractions and children’s visits, come in during opening hours.</p>
+    <p><a href="treatments.php#general">Walk-in visits</a></p>
+  </div>
+  <div>
+    <h3>Longer treatments are booked</h3>
+    <p>Scaling, whitening, dentures, restorations and orthodontics take more time, so we set it aside for you.</p>
+    <p><a class="button" href="book.php">Book a visit</a></p>
+  </div>
 </section>
 
 <section class="visit">
   <div class="wrap visit-grid">
     <div>
-      <h2>Come and see us</h2>
+      <h2>Find us</h2>
 <?php if (shows(practice('address'))): ?>
       <p class="large"><?= field(practice('address')) ?></p>
 <?php endif ?>
 <?php if (shows(practice('phone'))): ?>
       <p class="large"><?= phone_link() ?></p>
 <?php endif ?>
+      <?= map_link() ?>
     </div>
     <?= hours_table() ?>
   </div>

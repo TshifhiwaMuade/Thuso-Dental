@@ -59,11 +59,32 @@ return [
     ],
 
     'walkin' => [
-        ['Toothache', 'Come in as soon as you can. We’ll find the cause and explain what it needs.'],
-        ['Check-ups', 'An examination of your teeth and gums, for any age.'],
-        ['Extractions', 'For teeth that can’t be saved. If a removal will be complicated, we’ll plan it with you.'],
-        ['Children’s visits', 'First check-ups, sore teeth and advice on brushing.'],
-        ['Broken or knocked-out teeth', 'Come straight in. Hold a knocked-out tooth by the white part, don’t scrub it, and carry it in milk.'],
-        ['Root canal assessment', 'We’ll check whether the tooth can be saved and arrange treatment from there.'],
+        'check-ups' => ['Check-ups', 'An examination of your teeth and gums, for any age.'],
+        'childrens-visits' => ['Children’s visits', 'First check-ups, sore teeth and advice on brushing.'],
+        'toothache' => ['Toothache', 'Come in as soon as you can. We’ll find the cause and explain what it needs.'],
+        'extractions' => ['Extractions', 'For teeth that can’t be saved. If a removal will be complicated, we’ll plan it with you.'],
+        'broken-teeth' => ['Broken or knocked-out teeth', 'Come straight in. Hold a knocked-out tooth by the white part, don’t scrub it, and carry it in milk.'],
+        'root-canal' => ['Root canal assessment', 'We’ll check whether the tooth can be saved and arrange treatment from there.'],
+    ],
+
+    // The lists on the home page. Each line links to that part of the treatments page.
+    'groups' => [
+        'Keep teeth healthy' => [
+            'check-ups' => 'Check-ups',
+            'childrens-visits' => 'Children’s visits',
+            'scaling' => 'Scaling and polishing',
+        ],
+        'Stop pain and repair damage' => [
+            'toothache' => 'Toothache',
+            'restorations' => 'Fillings, crowns and bridges',
+            'root-canal' => 'Root canal assessment',
+            'extractions' => 'Extractions',
+            'broken-teeth' => 'Broken or knocked-out teeth',
+        ],
+        'Restore your smile' => [
+            'dentures' => 'Dentures',
+            'orthodontics' => 'Braces and orthodontics',
+            'teeth-whitening' => 'Teeth whitening',
+        ],
     ],
 ];

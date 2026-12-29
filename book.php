@@ -68,7 +68,7 @@ require __DIR__ . '/inc/header.php';
 <div class="page-head">
   <div class="wrap">
     <h1>Book a visit</h1>
-    <p>This is for the five longer treatments. In pain, or need a check-up? <a href="treatments.php#walk-in">Walk in instead</a>.</p>
+    <p>This is for the five longer treatments. In pain, or need a check-up? <a href="treatments.php#general">Walk in instead</a>.</p>
   </div>
 </div>
 <form class="wrap booking" method="post" action="book.php">

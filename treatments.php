@@ -7,15 +7,26 @@ require __DIR__ . '/inc/header.php';
 <div class="page-head">
   <div class="wrap">
     <h1>Treatments</h1>
-    <p>Five treatments are booked, because they take the longest. For anything else, walk in.</p>
+    <p>What we do, what happens at each visit and how to prepare.</p>
     <nav class="jump" aria-label="On this page">
+      <a href="#general">General dentistry</a>
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
       <a href="#<?= e($slug) ?>"><?= e($treatment['short']) ?></a>
 <?php endforeach ?>
-      <a href="#walk-in">Walk-in visits</a>
     </nav>
   </div>
 </div>
+
+<section class="wrap walkin-full" id="general">
+  <h2>General dentistry</h2>
+  <p>No booking needed. Walk in during <a href="practice.php#hours">opening hours</a>.</p>
+  <dl>
+<?php foreach (treatments('walkin') as $slug => [$name, $text]): ?>
+    <div id="<?= e($slug) ?>"><dt><?= e($name) ?></dt><dd><?= e($text) ?></dd></div>
+<?php endforeach ?>
+  </dl>
+  <p class="urgent"><strong>Go to a hospital, not to us,</strong> if swelling makes it hard to breathe or swallow, or if bleeding won’t stop. Call 112 from a cellphone or 10177 for an ambulance.</p>
+</section>
 
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
 <section class="treatment" style="--band:var(--<?= e($treatment['cloth']) ?>)" id="<?= e($slug) ?>">
@@ -36,15 +47,4 @@ require __DIR__ . '/inc/header.php';
   </div>
 </section>
 <?php endforeach ?>
-
-<section class="wrap walkin-full" id="walk-in">
-  <h2>Walk-in visits</h2>
-  <p>No booking needed. Come during <a href="practice.php#hours">opening hours</a>.</p>
-  <dl>
-<?php foreach (treatments('walkin') as [$name, $text]): ?>
-    <div><dt><?= e($name) ?></dt><dd><?= e($text) ?></dd></div>
-<?php endforeach ?>
-  </dl>
-  <p class="urgent"><strong>Go to a hospital, not to us,</strong> if swelling makes it hard to breathe or swallow, or if bleeding won’t stop. Call 112 from a cellphone or 10177 for an ambulance.</p>
-</section>
 <?php require __DIR__ . '/inc/footer.php';

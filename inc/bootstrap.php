@@ -106,6 +106,13 @@ function hours_by_range(): array
     return $ranges;
 }
 
+function map_link(): string
+{
+    $address = value(practice('address'));
+    return $address === null ? '' : '<p><a href="https://www.google.com/maps/search/?api=1&amp;query='
+        . rawurlencode(practice('name') . ', ' . $address) . '">Open in Google Maps</a></p>';
+}
+
 function hours_table(): string
 {
     if (!shows(practice('hours'))) {
@@ -123,3 +130,4 @@ function hours_table(): string
 }
 
 require __DIR__ . '/cloth.php';
+require __DIR__ . '/structured-data.php';
