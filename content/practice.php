@@ -38,10 +38,7 @@ return [
     // Any other days the practice is closed, as 'YYYY-MM-DD'. Add one-off public holidays, such as election days, here.
     'closed_dates' => [],
 
-    'team_photos' => [
-        'home'     => 'assets/images/photos/doctors-surgery.jpg',
-        'practice' => 'assets/images/photos/doctors.jpg',
-    ],
+    'team_photo' => 'assets/images/photos/doctors.jpg',
     'team' => [
         [
             // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.

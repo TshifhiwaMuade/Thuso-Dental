@@ -16,9 +16,8 @@ require __DIR__ . '/inc/header.php';
       <a class="button quiet" href="treatments.php">See our treatments</a>
     </p>
   </div>
-  <img src="<?= e(practice('team_photos')['home']) ?>" alt="Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade smiling beside the dental chair" width="1600" height="1000">
-  <?= cloth('wide', 1440, 84, .62) ?>
-  <?= cloth('narrow', 480, 34, .46) ?>
+  <?= cloth('wide', 1440, 130, .85) ?>
+  <?= cloth('narrow', 480, 44, .75) ?>
 </section>
 
 <section class="wrap people">

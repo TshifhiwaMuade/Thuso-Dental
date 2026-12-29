@@ -24,7 +24,7 @@ $site_url = value(practice('url'));
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($description) ?>">
 <?php if ($site_url): ?>
-<meta property="og:image" content="<?= e(rtrim($site_url, '/') . '/' . practice('team_photos')['home']) ?>">
+<meta property="og:image" content="<?= e(rtrim($site_url, '/') . '/' . practice('team_photo')) ?>">
 <?php endif ?>
 <?php if ($page === 'index'): ?>
 <script type="application/ld+json"><?= structured_data() ?></script>
