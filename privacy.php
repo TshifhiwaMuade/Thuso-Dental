@@ -4,7 +4,7 @@ $title = 'Privacy at ' . practice('name');
 $description = 'What the booking form collects, why, and your rights under POPIA.';
 require __DIR__ . '/inc/header.php';
 ?>
-<div class="page-head"><div class="wrap"><h1>Privacy</h1><p>What happens to the details you send through this website.</p></div></div>
+<div class="page-head"><h1>Privacy</h1><p>What happens to the details you send through this website.</p></div>
 <article class="wrap prose">
 <?php if (practice('draft')): ?>
   <p><span class="tbc">The practice should review this notice before the site goes live.</span></p>

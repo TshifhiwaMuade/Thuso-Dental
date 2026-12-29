@@ -106,6 +106,18 @@ function hours_by_range(): array
     return $ranges;
 }
 
+/** The address split for the big lettering: ['28', 'Fatima Bhayat Street, Rustenburg'], without the postal code. */
+function sign_address(): array
+{
+    $address = practice('address');
+    if (value($address) === null) {
+        return ['', field($address)];
+    }
+    preg_match('/^(\d+\w?)?\s*(.*?)(?:,\s*\d{4})?$/u', value($address), $part);
+    $street = $address instanceof Unconfirmed ? unconfirmed($part[2], $address->what) : $part[2];
+    return [$part[1], field($street)];
+}
+
 function map_link(): string
 {
     $address = value(practice('address'));
@@ -129,5 +141,4 @@ function hours_table(): string
     return "<dl class=\"$class\">$rows</dl>";
 }
 
-require __DIR__ . '/cloth.php';
 require __DIR__ . '/structured-data.php';

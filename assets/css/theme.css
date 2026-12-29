@@ -1,20 +1,18 @@
 /* The look of this practice. Change this file to give the next site its own. */
-@font-face{font-family:Anybody;src:url(../fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Rowdies;src:url(../fonts/rowdies-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Rowdies;src:url(../fonts/rowdies-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Cabin;src:url(../fonts/cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
   color-scheme:light;
-  --display:Anybody,"Arial Narrow",Arial,sans-serif;
-  --body:"Instrument Sans",Arial,sans-serif;
+  --display:Rowdies,"Arial Black",Arial,sans-serif;
+  --body:Cabin,Arial,sans-serif;
 
-  /* Page ground, then the colours of the cloth, each with the text colour that reads on it */
-  --ground:#eaf0f7; --on-ground:#19375a;
+  /* The paints, each with the text colour that reads on it */
   --navy:#19375a;   --on-navy:#fff;
-  --blue:#2f5c96;   --on-blue:#fff;
-  --sky:#c3d5e9;    --on-sky:#19375a;
   --red:#b3202f;    --on-red:#fff;
+  --sky:#d5e5f0;    --on-sky:#19375a;
   --white:#fff;     --on-white:#19375a;
 
   --ink:#19375a;
-  --rule:#c3ccd9;
 }

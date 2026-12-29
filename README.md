@@ -51,5 +51,5 @@ A request is emailed and not stored on the server. The practice contacts the pat
 
 1. Copy the repository and replace the two files in `content/`.
 2. Give it its own colours, typefaces and the `logo.png` and `icon.png` files in `assets/images`.
-3. Replace `inc/cloth.php`. The cloth drawing belongs to Thuso Dental, and the next business needs a picture of its own.
+3. Redesign the home page. The painted shop sign belongs to Thuso Dental, and the next business needs an idea of its own.
 4. Rewrite the page text and check which advertising rules apply to that profession.

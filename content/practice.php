@@ -5,7 +5,7 @@
  * unconfirmed('value', 'what it is')  a value nobody has checked yet
  * unconfirmed(null, 'what it is')     a value we do not have yet
  *
- * While 'draft' is true, unconfirmed values show with a dotted highlight.
+ * While 'draft' is true, unconfirmed values show with a dotted outline.
  * Once 'draft' is false they are left off the site completely, so nothing
  * unchecked can go live. To confirm a value, replace unconfirmed(...) with it.
  */
@@ -14,6 +14,9 @@ return [
 
     'name'     => 'Thuso Dental Services',
     'tagline'  => 'Smile with pride and talk with confidence.',
+    // The big lettering and the slogan on the home page. The slogan ends with the year the practice started.
+    'sign'     => 'Thuso',
+    'slogan'   => 'Taking care of your smile',
     'founded'  => 1998,
     'url'      => unconfirmed(null, 'domain name'),
     'summary'  => 'A family dental practice in Rustenburg for check-ups, toothache, fillings, extractions, scaling, whitening, dentures and orthodontics.',

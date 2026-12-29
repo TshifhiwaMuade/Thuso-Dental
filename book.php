@@ -66,10 +66,8 @@ require __DIR__ . '/inc/header.php';
 </section>
 <?php else: ?>
 <div class="page-head">
-  <div class="wrap">
-    <h1>Book a visit</h1>
-    <p>This is for the five longer treatments. In pain, or need a check-up? <a href="treatments.php#general">Walk in instead</a>.</p>
-  </div>
+  <h1>Book a visit</h1>
+  <p>This is for the five longer treatments. In pain, or need a check-up? <a href="treatments.php#general">Walk in instead</a>.</p>
 </div>
 <form class="wrap booking" method="post" action="book.php">
 <?php if ($errors || $problem): ?>
@@ -87,7 +85,7 @@ require __DIR__ . '/inc/header.php';
     <legend>What do you need?</legend>
     <?= $error('treatment') ?>
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
-    <label class="band <?= e($treatment['cloth']) ?>"><input type="radio" id="treatment-<?= e($slug) ?>" name="treatment" value="<?= e($slug) ?>"<?= $booking['treatment'] === $slug ? ' checked' : '' ?> required><strong><?= e($treatment['name']) ?></strong><span><?= e($treatment['line']) ?></span></label>
+    <label class="band <?= e($treatment['paint']) ?>"><input type="radio" id="treatment-<?= e($slug) ?>" name="treatment" value="<?= e($slug) ?>"<?= $booking['treatment'] === $slug ? ' checked' : '' ?> required><strong><?= e($treatment['name']) ?></strong><span><?= e($treatment['line']) ?></span></label>
 <?php endforeach ?>
   </fieldset>
 
@@ -122,7 +120,7 @@ require __DIR__ . '/inc/header.php';
 
     <?= $error('consent') ?>
     <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes"<?= $booking['consent'] ? ' checked' : '' ?> required<?= $invalid('consent') ?>><span>I agree that <?= e(practice('name')) ?> may use these details, including the treatment I chose, to arrange this visit. If it’s for someone else, I may act for them. <a href="privacy.php">Privacy notice</a></span></label>
-    <button class="button" type="submit">Send request</button>
+    <button class="button red" type="submit">Send request</button>
   </div>
 </form>
 <?php endif ?>

@@ -1,14 +1,14 @@
 <?php
 /**
  * 'booked' treatments can be requested online. 'walkin' ones cannot.
- * 'cloth' is the band colour, defined in assets/css/theme.css.
+ * 'paint' is the panel colour, defined in assets/css/theme.css.
  */
 return [
     'booked' => [
         'scaling' => [
             'name'  => 'Scaling and polishing',
             'short' => 'Scaling',
-            'cloth' => 'sky',
+            'paint' => 'sky',
             'line'  => 'Hardened tartar removed from above and below the gum line.',
             'what'  => 'Tartar is plaque that has hardened. Brushing can’t shift it, and it irritates the gums until they bleed. We loosen it with an ultrasonic scaler and hand instruments, then polish the teeth smooth.',
             'visit' => 'Heavy build-up is sometimes cleaned over more than one visit. If your gums are tender, ask about numbing.',
@@ -18,7 +18,7 @@ return [
         'teeth-whitening' => [
             'name'  => 'Teeth whitening',
             'short' => 'Whitening',
-            'cloth' => 'white',
+            'paint' => 'navy',
             'line'  => 'Lightens natural teeth that have stained or darkened.',
             'what'  => 'A peroxide gel lightens the colour of natural enamel. We examine your teeth first, because decay or gum disease needs treating before any whitening.',
             'visit' => 'We cover your gums to protect them, apply the gel and check the shade as we go. How far teeth lighten differs from person to person.',
@@ -28,7 +28,7 @@ return [
         'dentures' => [
             'name'  => 'Dentures',
             'short' => 'Dentures',
-            'cloth' => 'red',
+            'paint' => 'red',
             'line'  => 'Full or partial sets made to fit, plus relines and repairs.',
             'what'  => 'Dentures replace some or all of your teeth. They are made from moulds of your mouth and adjusted until your bite is comfortable.',
             'visit' => 'New dentures take several appointments: moulds, bite, a try-in and the final fitting. We’ll set out the dates with you at the first one.',
@@ -38,7 +38,7 @@ return [
         'restorations' => [
             'name'  => 'Restorations',
             'short' => 'Restorations',
-            'cloth' => 'navy',
+            'paint' => 'white',
             'line'  => 'Fillings, crowns and bridges for damaged or missing teeth.',
             'what'  => 'A restoration rebuilds a tooth that is decayed, cracked or worn. Small damage usually takes a filling. A weak tooth may need a crown, and a bridge can close a gap.',
             'visit' => 'We numb the tooth, clean out the damage and rebuild it. Crowns and bridges usually need a second visit to fit the finished piece.',
@@ -48,7 +48,7 @@ return [
         'orthodontics' => [
             'name'  => 'Orthodontics',
             'short' => 'Orthodontics',
-            'cloth' => 'blue',
+            'paint' => 'sky',
             'photo' => ['file' => 'assets/images/photos/braces-model.jpg', 'alt' => 'A model of teeth with metal braces, on the counter at the practice'],
             'line'  => 'Braces and alignment for children, teenagers and adults.',
             'what'  => 'Braces move teeth slowly into a better position, which can make them easier to clean and improve the way you bite.',
@@ -69,22 +69,22 @@ return [
 
     // The lists on the home page. Each line links to that part of the treatments page.
     'groups' => [
-        'Keep teeth healthy' => [
-            'check-ups' => 'Check-ups',
-            'childrens-visits' => 'Children’s visits',
-            'scaling' => 'Scaling and polishing',
-        ],
-        'Stop pain and repair damage' => [
+        'Stop pain and repair damage' => ['paint' => 'red', 'links' => [
             'toothache' => 'Toothache',
             'restorations' => 'Fillings, crowns and bridges',
             'root-canal' => 'Root canal assessment',
             'extractions' => 'Extractions',
             'broken-teeth' => 'Broken or knocked-out teeth',
-        ],
-        'Restore your smile' => [
+        ]],
+        'Keep teeth healthy' => ['paint' => 'navy', 'links' => [
+            'check-ups' => 'Check-ups',
+            'childrens-visits' => 'Children’s visits',
+            'scaling' => 'Scaling and polishing',
+        ]],
+        'Restore your smile' => ['paint' => 'sky', 'links' => [
             'dentures' => 'Dentures',
             'orthodontics' => 'Braces and orthodontics',
             'teeth-whitening' => 'Teeth whitening',
-        ],
+        ]],
     ],
 ];

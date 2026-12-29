@@ -31,7 +31,7 @@ $site_url = value(practice('url'));
 <?php endif ?>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/images/icon.png" type="image/png">
-<link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rowdies-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
