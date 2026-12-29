@@ -19,6 +19,7 @@ function structured_data(): string
         '@type' => 'Dentist',
         'name' => practice('name'),
         'description' => practice('summary'),
+        'foundingDate' => (string) practice('founded'),
         'url' => $confirmed('url'),
         'telephone' => $phone ? '+' . international($phone) : null,
         'email' => $confirmed('email'),

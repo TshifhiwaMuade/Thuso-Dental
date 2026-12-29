@@ -8,7 +8,7 @@ require __DIR__ . '/inc/header.php';
 <section class="hero">
   <div class="hero-text">
     <h1>Dental care for the whole family<?= $town ? ' in ' . field(practice('town')) : '' ?></h1>
-    <p>From a child’s first check-up to a full set of dentures, <?= e(practice('name')) ?> looks after teeth and gums at every age.</p>
+    <p><?= e(practice('name')) ?> has looked after patients since <?= e((string) practice('founded')) ?>, from a child’s first check-up to a full set of dentures.</p>
     <p class="actions">
 <?php if (value(practice('phone'))): ?>
       <a class="button" href="tel:+<?= e(international(value(practice('phone')))) ?>">Call <?= e(value(practice('phone'))) ?></a>
@@ -24,7 +24,7 @@ require __DIR__ . '/inc/header.php';
 <section class="wrap people">
   <div class="people-intro">
     <h2>Thuso means help</h2>
-    <p>That’s the job, whether you’ve come with a sore tooth or a plan for braces. We’ll tell you what we see and what your choices are.</p>
+    <p>That’s been the job since <?= e((string) practice('founded')) ?>, whether you’ve come with a sore tooth or a plan for braces. We’ll tell you what we see and what your choices are.</p>
     <p class="tagline"><?= e(practice('tagline')) ?></p>
     <p><a href="practice.php">More about the practice</a></p>
   </div>

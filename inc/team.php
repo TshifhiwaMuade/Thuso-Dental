@@ -4,9 +4,10 @@
     <img src="<?= e($person['photo']) ?>" alt="<?= e($person['name']) ?>" width="384" height="480" loading="lazy">
     <div>
       <h3><?= field($person['name']) ?></h3>
-<?php foreach (['role', 'qualifications', 'hpcsa', 'bio'] as $detail): if (shows($person[$detail])): ?>
-      <p class="<?= $detail ?>"><?= field($person[$detail]) ?></p>
-<?php endif; endforeach ?>
+      <p class="role"><?= field($person['role']) ?></p>
+      <p><?= field($person['bio']) ?></p>
+      <p><?= field($person['qualifications']) ?></p>
+      <p>Practice number <?= field($person['practice_number']) ?></p>
     </div>
   </li>
 <?php endforeach ?>

@@ -8,7 +8,7 @@ require __DIR__ . '/inc/header.php';
   <div class="wrap">
     <div>
     <h1>The practice</h1>
-    <p><?= shows(practice('town')) ? 'A family dental practice in ' . field(practice('town')) . '.' : 'A family dental practice.' ?> We treat children, adults and grandparents.</p>
+    <p><?= shows(practice('town')) ? 'A family dental practice in ' . field(practice('town')) . '.' : 'A family dental practice.' ?> We’ve treated children, adults and grandparents since <?= e((string) practice('founded')) ?>.</p>
     </div>
     <img src="<?= e(practice('team_photos')['practice']) ?>" alt="Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery" width="1600" height="1000">
   </div>
