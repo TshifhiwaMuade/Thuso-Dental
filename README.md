@@ -12,7 +12,9 @@ Patients can request a booking for five longer treatments only: scaling, whiteni
 | Treatments and which ones can be booked | `content/treatments.php` |
 | Colours and typefaces | `assets/css/theme.css` |
 | Layout | `assets/css/site.css` |
-| Headlines and page text | `index.php`, `treatments.php`, `practice.php`, `privacy.php` |
+| Header, menu and footer | `inc/header.php`, `inc/footer.php`, `assets/js/menu.js` |
+| Doctor profiles and contact block | `inc/team.php`, `inc/contact-details.php` |
+| Headlines and page text | `index.php`, `about.php`, `treatments.php`, `contact.php`, `privacy.php` |
 | Booking rules and email | `inc/booking.php` |
 
 ## Draft and live
@@ -51,5 +53,5 @@ A request is emailed and not stored on the server. The practice contacts the pat
 
 1. Copy the repository and replace the two files in `content/`.
 2. Give it its own colours, typefaces and the `logo.png` and `icon.png` files in `assets/images`.
-3. Redesign the home page. The painted shop sign belongs to Thuso Dental, and the next business needs an idea of its own.
+3. Rework the home page sections so they suit that business and what its customers look for first.
 4. Rewrite the page text and check which advertising rules apply to that profession.

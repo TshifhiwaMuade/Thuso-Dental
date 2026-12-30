@@ -1,18 +1,21 @@
 /* The look of this practice. Change this file to give the next site its own. */
-@font-face{font-family:Rowdies;src:url(../fonts/rowdies-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Rowdies;src:url(../fonts/rowdies-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Cabin;src:url(../fonts/cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(../fonts/red-hat-display.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(../fonts/red-hat-text.woff2) format("woff2");font-weight:300 700;font-display:swap}
 
 :root{
   color-scheme:light;
-  --display:Rowdies,"Arial Black",Arial,sans-serif;
-  --body:Cabin,Arial,sans-serif;
+  --display:"Red Hat Display",Arial,sans-serif;
+  --body:"Red Hat Text",Arial,sans-serif;
 
-  /* The paints, each with the text colour that reads on it */
-  --navy:#19375a;   --on-navy:#fff;
-  --red:#b3202f;    --on-red:#fff;
-  --sky:#d5e5f0;    --on-sky:#19375a;
-  --white:#fff;     --on-white:#19375a;
+  --navy:#19375a;   /* headings, footer, utility bar */
+  --blue:#1d5c93;   /* links, focus */
+  --red:#b3202f;    /* booking buttons, form errors, emergency notice */
+  --tint:#f2f6fa;
+  --line:#d8e2ec;
+  --field:#8a9bad;  /* form control borders */
+  --text:#2f3f50;
+  --muted:#55677a;
+  --white:#fff;
 
-  --ink:#19375a;
+  --radius:6px;
 }

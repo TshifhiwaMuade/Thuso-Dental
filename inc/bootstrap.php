@@ -106,23 +106,16 @@ function hours_by_range(): array
     return $ranges;
 }
 
-/** The address split for the big lettering: ['28', 'Fatima Bhayat Street, Rustenburg'], without the postal code. */
-function sign_address(): array
-{
-    $address = practice('address');
-    if (value($address) === null) {
-        return ['', field($address)];
-    }
-    preg_match('/^(\d+\w?)?\s*(.*?)(?:,\s*\d{4})?$/u', value($address), $part);
-    $street = $address instanceof Unconfirmed ? unconfirmed($part[2], $address->what) : $part[2];
-    return [$part[1], field($street)];
-}
-
-function map_link(): string
+/** A link to the address on Google Maps, or nothing while there is no address. */
+function map_link(string $class = ''): string
 {
     $address = value(practice('address'));
-    return $address === null ? '' : '<p><a href="https://www.google.com/maps/search/?api=1&amp;query='
-        . rawurlencode(practice('name') . ', ' . $address) . '">Open in Google Maps</a></p>';
+    if ($address === null) {
+        return '';
+    }
+    $class = $class === '' ? '' : ' class="' . e($class) . '"';
+    return "<a$class href=\"https://www.google.com/maps/search/?api=1&amp;query="
+        . rawurlencode(practice('name') . ', ' . $address) . '">Get directions</a>';
 }
 
 function hours_table(): string
@@ -139,6 +132,13 @@ function hours_table(): string
         $rows .= '<div><dt>Public holidays</dt><dd>Closed</dd></div>';
     }
     return "<dl class=\"$class\">$rows</dl>";
+}
+
+/** When to skip us and go to a hospital. */
+function emergency_notice(): string
+{
+    return '<p class="emergency"><strong>Go to a hospital, not to us,</strong> if swelling makes it hard to breathe or swallow, '
+        . 'or if bleeding won’t stop. Call 112 from a cellphone or 10177 for an ambulance.</p>';
 }
 
 require __DIR__ . '/structured-data.php';

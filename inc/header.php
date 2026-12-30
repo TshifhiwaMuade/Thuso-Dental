@@ -1,7 +1,7 @@
 <?php
 /** Expects $title and $description. Takes an optional $base. */
 $page = basename($_SERVER['SCRIPT_NAME'], '.php');
-$nav = ['treatments' => 'Treatments', 'practice' => 'The practice'];
+$nav = ['index' => 'Home', 'about' => 'About us', 'treatments' => 'Treatments', 'contact' => 'Contact'];
 $site_url = value(practice('url'));
 ?>
 <!DOCTYPE html>
@@ -31,22 +31,53 @@ $site_url = value(practice('url'));
 <?php endif ?>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/images/icon.png" type="image/png">
-<link rel="preload" href="assets/fonts/rowdies-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/menu.js"></script>
 </head>
-<body class="page-<?= e($page) ?>">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <?php if (practice('draft')): ?>
 <p class="draft-note">Draft. Details with a <span class="tbc">dotted outline</span> still need the practice’s confirmation.</p>
 <?php endif ?>
+<div class="utility">
+  <div class="wrap">
+<?php if (shows(practice('address'))): ?>
+    <p class="utility-address"><?= field(practice('address')) ?></p>
+<?php endif ?>
+    <div class="utility-contact">
+<?php if (shows(practice('hours'))): ?>
+      <p class="utility-hours<?= practice('hours') instanceof Unconfirmed ? ' tbc-block' : '' ?>">
+<?php
+$open = [];
+foreach (hours_by_range() as $days => $times) {
+    if ($times !== 'Closed') {
+        $open[] = e(preg_replace('/\b(\w{3})\w*day\b/', '$1', $days) . " $times");
+    }
+}
+?>
+        <?= $open ? '<span>' . implode('</span><span>, ', $open) . '</span>' : '' ?>
+
+      </p>
+<?php endif ?>
+<?php if (shows(practice('phone'))): ?>
+      <p><?= phone_link() ?></p>
+<?php endif ?>
+    </div>
+  </div>
+</div>
 <header class="site-header">
-  <a class="brand" href="index.php"><img src="assets/images/logo.png" alt="<?= e(practice('name')) ?>, home" width="357" height="85"></a>
-  <nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.php"><img src="assets/images/logo.png" alt="<?= e(practice('name')) ?>, home" width="357" height="85"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+    <nav id="site-nav" aria-label="Main">
 <?php foreach ($nav as $target => $label): ?>
-    <a href="<?= $target ?>.php"<?= $page === $target ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+      <a href="<?= $target ?>.php"<?= $page === $target ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
 <?php endforeach ?>
-    <a class="button" href="book.php"<?= $page === 'book' ? ' aria-current="page"' : '' ?>>Book</a>
-  </nav>
+      <a class="button book" href="book.php"<?= $page === 'book' ? ' aria-current="page"' : '' ?>>Book an appointment</a>
+    </nav>
+  </div>
 </header>
 <main id="main">

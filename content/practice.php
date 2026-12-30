@@ -14,8 +14,7 @@ return [
 
     'name'     => 'Thuso Dental Services',
     'tagline'  => 'Smile with pride and talk with confidence.',
-    // The big lettering and the slogan on the home page. The slogan ends with the year the practice started.
-    'sign'     => 'Thuso',
+    // The home page headline: the slogan, then "since" and the year the practice started.
     'slogan'   => 'Taking care of your smile',
     'founded'  => 1998,
     'url'      => unconfirmed(null, 'domain name'),

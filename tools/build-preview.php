@@ -29,7 +29,7 @@ $script = <<<'JS'
 </script>
 JS;
 
-foreach (['index', 'treatments', 'practice', 'book', 'privacy'] as $page) {
+foreach (['index', 'about', 'treatments', 'contact', 'book', 'privacy'] as $page) {
     $code = '$_SERVER["REQUEST_METHOD"]="GET";$_SERVER["SCRIPT_NAME"]="/' . $page . '.php";require ' . var_export("$root/$page.php", true) . ';';
     exec(escapeshellarg(PHP_BINARY) . ' -d display_errors=stderr -r ' . escapeshellarg($code), $lines, $status);
     if ($status !== 0) {
@@ -37,6 +37,8 @@ foreach (['index', 'treatments', 'practice', 'book', 'privacy'] as $page) {
     }
     $html = implode("\n", $lines);
     $lines = [];
+    // A page opened from disk can't preload fonts, so leave that to the stylesheet.
+    $html = preg_replace('/<link rel="preload"[^>]*>\n?/', '', $html);
     $html = preg_replace('/href="book\.php\?for=([a-z-]+)"/', 'href="book.html#$1"', $html);
     $html = preg_replace('/(href|action)="([a-z]+)\.php/', '$1="$2.html', $html);
     file_put_contents("$out/$page.html", str_replace('</body>', "$script\n</body>", $html));
