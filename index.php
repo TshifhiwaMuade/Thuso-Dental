@@ -88,7 +88,7 @@ $team = practice('team');
   <div class="wrap columns">
     <div>
       <h2>A <?= shows(practice('town')) ? field(practice('town')) . ' ' : '' ?>practice since <?= $founded ?></h2>
-      <p><?= field($team[0]['name']) ?> started the practice in <?= $founded ?>. <?= field($team[1]['name']) ?> joined in 2023.</p>
+      <p><?= field($team[0]['name']) ?> started the practice in <?= $founded ?>. <?= field($team[1]['name']) ?> joined in 2023, the second generation of the family to look after patients here.</p>
       <p><a class="button outline" href="about.php">About us</a></p>
     </div>
     <dl class="rows stacked">
