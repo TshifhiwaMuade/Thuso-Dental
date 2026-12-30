@@ -60,7 +60,7 @@ foreach (hours_by_range() as $days => $times) {
     }
 }
 ?>
-        <?= $open ? '<span>' . implode('</span><span>, ', $open) . '</span>' : '' ?>
+        <?= $open ? '<span>' . implode('</span> <span>', $open) . '</span>' : '' ?>
 
       </p>
 <?php endif ?>

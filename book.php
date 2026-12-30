@@ -10,6 +10,8 @@ session_set_cookie_params([
 session_start();
 $_SESSION['token'] ??= bin2hex(random_bytes(16));
 
+clear_old_limits();
+
 $today = new DateTimeImmutable('today');
 $errors = [];
 $problem = '';
@@ -26,13 +28,15 @@ if (!$closed && $_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (($_POST['website'] ?? '') !== '') {
         // Only a bot fills in the hidden field.
         $problem = 'We couldn’t send your request. Please contact the practice.';
-    } elseif ($fingerprint === ($_SESSION['sent']['fingerprint'] ?? '')) {
+    } elseif (in_array($fingerprint, $_SESSION['sent'] ?? [], true)) {
         // A double click or an older tab: this same request has already been sent.
+        $_SESSION['contact'] = $booking['contact'];
         header('Location: book.php?sent=1', true, 303);
         exit;
     } elseif (!($errors = booking_errors($booking, $today))) {
         if (!too_many_requests($_SERVER['REMOTE_ADDR'] ?? '') && send_booking($booking)) {
-            $_SESSION['sent'] = ['contact' => $booking['contact'], 'fingerprint' => $fingerprint];
+            $_SESSION['sent'][] = $fingerprint;
+            $_SESSION['contact'] = $booking['contact'];
             header('Location: book.php?sent=1', true, 303);
             exit;
         }
@@ -40,7 +44,7 @@ if (!$closed && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$sent = isset($_GET['sent']) ? ($_SESSION['sent'] ?? null) : null;
+$sent = isset($_GET['sent'], $_SESSION['contact']);
 
 $error = fn (string $key): string => isset($errors[$key])
     ? '<p class="error" id="' . $key . '-error">' . e($errors[$key]) . '</p>' : '';
@@ -69,7 +73,7 @@ require __DIR__ . '/inc/header.php';
 </div>
 <div class="section">
   <div class="wrap">
-    <p>We have your request. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$sent['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
+    <p>We have your request. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$_SESSION['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
     <p><a href="treatments.php">How to prepare for your visit</a></p>
   </div>
 </div>
@@ -125,7 +129,7 @@ foreach ($errors as $key => $message): ?>
         <label class="label" for="date">Preferred date</label>
         <?= $error('date') ?>
         <input type="date" id="date" name="date" value="<?= e($booking['date']) ?>" min="<?= $today->modify('+1 day')->format('Y-m-d') ?>" max="<?= $today->modify('+6 months')->format('Y-m-d') ?>" required<?= $invalid('date', 'date-help') ?>>
-        <p class="help" id="date-help">Want to come in tomorrow? Call us or walk in.</p>
+        <p class="help" id="date-help">Need to be seen sooner? Call us, or walk in during opening hours.</p>
         <p class="label" id="time-label">Time of day</p>
         <div role="radiogroup" aria-labelledby="time-label" class="choices"<?= $invalid('time') ?>><?= $error('time') . $options('time', TIMES_OF_DAY) ?></div>
       </fieldset>

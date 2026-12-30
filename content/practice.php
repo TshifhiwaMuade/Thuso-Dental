@@ -48,6 +48,9 @@ return [
     'closed_dates' => [],
 
     'team_photo' => 'assets/images/photos/doctors.jpg',
+    'team_photo_alt' => 'Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery',
+    // The short version on the home page.
+    'team_intro' => 'Dr Ndivhoniswani Elphus Muade started the practice in 1998. Dr Rotshidzwa Muade joined in 2023, the second generation of the family to look after patients here.',
     'team' => [
         [
             // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.

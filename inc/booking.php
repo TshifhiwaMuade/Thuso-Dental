@@ -75,6 +75,8 @@ function booking_errors(array $booking, DateTimeImmutable $today): array
     $digits = preg_replace('/\D/', '', $booking['phone']);
     if (!preg_match('/^(0|(00)?270?)[1-8]\d{8}$/', $digits)) {
         $errors['phone'] = 'Enter a South African number, such as 071 234 5678.';
+    } elseif ($booking['contact'] === 'whatsapp' && !preg_match('/[678]\d{8}$/', $digits)) {
+        $errors['phone'] = 'WhatsApp needs a cellphone number. Enter one, or choose another way to reach you.';
     }
     if ($booking['email'] !== '' && !filter_var($booking['email'], FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Check the email address.';
@@ -147,31 +149,47 @@ function send_booking(array $booking): bool
     return $sent;
 }
 
+/** Where send times are kept. The temporary folder may be shared, so the name says which site a file belongs to. */
+function limit_file(string $name): string
+{
+    return sys_get_temp_dir() . '/booking-' . substr(hash('sha256', __DIR__), 0, 16) . '-' . $name;
+}
+
+/** Deletes send times older than an hour. */
+function clear_old_limits(): void
+{
+    foreach (glob(limit_file('*')) ?: [] as $file) {
+        if (@filemtime($file) < time() - 3600) {
+            @unlink($file);
+        }
+    }
+}
+
 /**
  * Slows down floods from one address. The limit is generous because many
  * phones on the same mobile network can share an address.
  */
 function too_many_requests(string $ip): bool
 {
-    // The temporary folder may be shared, so the name says which site a file belongs to.
-    $prefix = sys_get_temp_dir() . '/booking-' . substr(hash('sha256', __DIR__), 0, 16) . '-';
-    foreach (glob($prefix . '*') ?: [] as $old) {
-        if (@filemtime($old) < time() - 3600) {
-            @unlink($old);
-        }
+    $file = @fopen(limit_file(hash('sha256', __DIR__ . $ip)), 'c+');
+    if (!$file) {
+        error_log('Booking rate limit: could not write to the temporary folder');
+        return false;
     }
-    $file = $prefix . hash('sha256', __DIR__ . $ip);
+    flock($file, LOCK_EX); // held until fclose, so requests sent together are all counted
     $recent = array_filter(
-        is_file($file) ? (@file($file, FILE_IGNORE_NEW_LINES) ?: []) : [],
+        explode("\n", stream_get_contents($file)),
         fn (string $time): bool => (int) $time > time() - 3600
     );
-    if (count($recent) >= 20) {
+    $limited = count($recent) >= 20;
+    if ($limited) {
         error_log('Booking not sent: rate limit reached');
-        return true;
+    } else {
+        $recent[] = (string) time();
+        rewind($file);
+        ftruncate($file, 0);
+        fwrite($file, implode("\n", $recent));
     }
-    $recent[] = (string) time();
-    if (@file_put_contents($file, implode("\n", $recent), LOCK_EX) === false) {
-        error_log('Booking rate limit: could not write to the temporary folder');
-    }
-    return false;
+    fclose($file);
+    return $limited;
 }

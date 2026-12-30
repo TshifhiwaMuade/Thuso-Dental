@@ -22,7 +22,7 @@ require __DIR__ . '/inc/header.php';
   <h2>Where it goes</h2>
   <p>Your request is emailed to the practice. The website itself doesn’t keep a copy of your request. Our hosting and email provider handles the message on our behalf. Please leave your medical history out of the form and tell us in person.</p>
   <h2>What the website records</h2>
-  <p>To stop spam, the site briefly keeps a coded form of your internet address and the times you sent the form. Our hosting provider also keeps standard server logs, which can show the pages you opened, including a treatment you picked to book.</p>
+  <p>To stop spam, the site keeps a coded form of your internet address and the times you sent the form. These are cleared after an hour, the next time anyone opens the booking page. Our hosting provider also keeps standard server logs, which can show the pages you opened, including a treatment you picked to book.</p>
   <h2>Cookies</h2>
   <p>The booking page uses one cookie to protect the form from misuse. It goes when you close your browser. There are no advertising or tracking cookies.</p>
   <h2>Your rights</h2>

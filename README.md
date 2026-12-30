@@ -8,7 +8,7 @@ Patients can request a booking for five longer treatments only: scaling, whiteni
 
 | Change this | In this file |
 | --- | --- |
-| Address, phone, hours, team, photos, mailboxes | `content/practice.php` |
+| Address, phone, hours, team, photos, mailboxes. The orthodontics text in `content/treatments.php` also names a doctor | `content/practice.php` |
 | Treatments and which ones can be booked | `content/treatments.php` |
 | Colours and typefaces | `assets/css/theme.css` |
 | Layout | `assets/css/site.css` |
@@ -40,6 +40,7 @@ php -S localhost:8000
 5. Upload everything except `.git`, `tools` and `README.md` to the site's public folder. Include the `.htaccess` files, which file managers often hide.
 6. Once the SSL certificate works, turn on the HTTPS lines in `.htaccess`.
 7. Send a test booking and check that it arrives, including in the spam folder. If it doesn't, ask xneelo support about sending mail from PHP. Also check that an `http://` address redirects to `https://`.
+8. Add a `sitemap.xml` with the site's page addresses and submit it in Google Search Console.
 
 If every page gives a 500 error, remove the `Options -Indexes` line from `.htaccess`.
 
@@ -49,7 +50,7 @@ HPCSA rules forbid canvassing and touting. Leave out testimonials, star ratings,
 
 ## Booking requests
 
-A request is emailed and the website keeps no copy of it. The server does keep a session for the form and, to limit spam, a short-lived record of send times under a coded form of the sender’s internet address. The practice contacts the patient to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
+A request is emailed and the website keeps no copy of it. The server does keep a session for the form and, to limit spam, a record of send times under a coded form of the sender’s internet address, cleared after an hour the next time anyone opens the booking page. The practice contacts the patient to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
 
 ## Using this for another business
 

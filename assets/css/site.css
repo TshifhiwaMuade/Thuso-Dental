@@ -43,7 +43,8 @@ p+.actions{margin-top:1.75rem}
 .utility .wrap{padding-block:.55rem}
 .utility p{max-width:none;margin:0}
 .utility-contact{flex:1;justify-content:flex-end}
-.utility-address,.utility-hours span+span{display:none}
+.utility-address{display:none}
+.utility-hours span{display:block}
 .utility a{color:var(--white);font-weight:600}
 .utility :focus-visible,.site-footer :focus-visible{outline-color:var(--white)}
 .site-header{background:var(--white);border-bottom:1px solid var(--line)}
@@ -188,7 +189,8 @@ legend+.label{margin-top:0}
 }
 @media(min-width:700px){
   .wrap{padding-inline:32px}
-  .utility-hours span+span{display:inline}
+  .utility-hours span{display:inline}
+  .utility-hours span+span::before{content:"and "}
   .columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
   .columns.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
   .contact-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}

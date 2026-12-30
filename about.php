@@ -20,7 +20,7 @@ require __DIR__ . '/inc/header.php';
         <p><?= e($paragraph) ?></p>
 <?php endforeach ?>
       </div>
-      <img src="<?= e(practice('team_photo')) ?>" alt="Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery" width="1100" height="688">
+      <img src="<?= e(practice('team_photo')) ?>" alt="<?= e(practice('team_photo_alt')) ?>" width="1100" height="688">
     </div>
     <h2>The doctors</h2>
     <?php require __DIR__ . '/inc/team.php' ?>
