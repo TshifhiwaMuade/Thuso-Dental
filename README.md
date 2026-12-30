@@ -2,13 +2,13 @@
 
 A small PHP site for Thuso Dental. There is no build step, framework or database, so it runs on ordinary xneelo web hosting. It needs PHP 8.1 or newer with the mbstring extension.
 
-Patients can request a booking for five longer treatments only: scaling, whitening, dentures, restorations and orthodontics. Booking is optional: patients can walk in for anything, but may wait.
+Patients can request a booking for five longer treatments only: scaling and polishing, teeth whitening, dentures, fillings, crowns and bridges, and braces and orthodontics. Booking is optional: patients can walk in for anything, but may wait.
 
 ## Where things are
 
 | Change this | In this file |
 | --- | --- |
-| Address, phone, hours, team, photos, mailboxes. The orthodontics text in `content/treatments.php` also names a doctor | `content/practice.php` |
+| Address, phone, hours, team, photos, mailboxes. The braces and orthodontics text in `content/treatments.php` also names a doctor | `content/practice.php` |
 | Treatments and which ones can be booked | `content/treatments.php` |
 | Colours and typefaces | `assets/css/theme.css` |
 | Layout | `assets/css/site.css` |

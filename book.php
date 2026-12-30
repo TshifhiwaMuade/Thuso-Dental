@@ -62,7 +62,7 @@ $options = function (string $key, array $choices) use ($booking): string {
 };
 
 $title = ($errors || $problem ? 'Problem: ' : '') . 'Book a visit to ' . practice('name');
-$description = 'Request a time for scaling, teeth whitening, dentures, restorations or orthodontics.';
+$description = 'Request a time for scaling, teeth whitening, dentures, fillings, crowns, bridges or braces.';
 require __DIR__ . '/inc/header.php';
 ?>
 <?php if ($sent): ?>
@@ -74,6 +74,9 @@ require __DIR__ . '/inc/header.php';
 <div class="section">
   <div class="wrap">
     <p>We have your request. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$_SESSION['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
+<?php if (shows(practice('phone'))): ?>
+    <p>To change it, call <?= phone_link() ?>.</p>
+<?php endif ?>
     <p><a href="treatments.php">How to prepare for your visit</a></p>
   </div>
 </div>
@@ -81,11 +84,11 @@ require __DIR__ . '/inc/header.php';
 <div class="page-head">
   <div class="wrap">
     <h1>Book an appointment</h1>
-    <p>These treatments take longer, so booking saves you a wait. You can also walk in for any of them during opening hours. In pain? Don’t wait for a booking, come in.</p>
+    <p>For a check-up, toothache or anything else, just walk in. Book here if you’d like a set time for one of these longer treatments. You can walk in for those too, but you may have to wait.</p>
   </div>
 </div>
 <div class="section">
-  <div class="wrap">
+  <div class="wrap<?= $closed ? '' : ' booking-layout' ?>">
 <?php if ($closed): ?>
     <p>Online booking isn’t available right now. Please call us<?= shows(practice('phone')) ? ' on ' . phone_link() : '' ?> or walk in during opening hours.</p>
 <?php else: ?>
@@ -138,6 +141,11 @@ foreach ($errors as $key => $message): ?>
         <legend>Your details</legend>
         <p class="label" id="visit-label">Who is the visit for?</p>
         <div role="radiogroup" aria-labelledby="visit-label" class="choices"<?= $invalid('visit_for') ?>><?= $error('visit_for') . $options('visit_for', VISIT_FOR) ?></div>
+        <div class="patient">
+          <label class="label" for="patient">Patient’s name, if it isn’t you</label>
+          <?= $error('patient') ?>
+          <input id="patient" name="patient" autocomplete="off" maxlength="100" value="<?= e($booking['patient']) ?>"<?= $invalid('patient') ?>>
+        </div>
         <label class="label" for="name">Your name</label>
         <?= $error('name') ?>
         <input id="name" name="name" autocomplete="name" maxlength="100" value="<?= e($booking['name']) ?>" required<?= $invalid('name') ?>>
@@ -149,15 +157,26 @@ foreach ($errors as $key => $message): ?>
         <input type="email" id="email" name="email" autocomplete="email" maxlength="150" value="<?= e($booking['email']) ?>"<?= $invalid('email') ?>>
         <p class="label" id="contact-label">How should we contact you?</p>
         <div role="radiogroup" aria-labelledby="contact-label" class="choices"<?= $invalid('contact') ?>><?= $error('contact') . $options('contact', CONTACT_BY) ?></div>
-        <label class="label" for="note">Anything we should know about the timing? (optional)</label>
+        <label class="label" for="note">Anything we should know? (optional)</label>
         <textarea id="note" name="note" rows="3" maxlength="500" aria-describedby="note-help"><?= e($booking['note']) ?></textarea>
-        <p class="help" id="note-help">Please keep medical details for your visit.</p>
+        <p class="help" id="note-help">For example, wheelchair access or a time that doesn’t suit you. Please keep medical details for your visit.</p>
       </fieldset>
 
       <?= $error('consent') ?>
       <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes"<?= $booking['consent'] ? ' checked' : '' ?> required<?= $invalid('consent') ?>><span>I agree that <?= e(practice('name')) ?> may use these details, including the treatment I chose, to arrange this visit. If it’s for someone else, I may act for them. <a href="privacy.php">Privacy notice</a></span></label>
       <button class="button book" type="submit">Send request</button>
     </form>
+    <aside class="box booking-aside" aria-labelledby="aside-title">
+      <h2 id="aside-title">Rather call or walk in?</h2>
+<?php if (shows(practice('phone'))): ?>
+      <p>Call <?= phone_link() ?></p>
+<?php endif ?>
+<?php if (shows(practice('whatsapp'))): ?>
+      <p>WhatsApp <?= whatsapp_link() ?></p>
+<?php endif ?>
+      <?= hours_table() ?>
+
+    </aside>
 <?php endif ?>
   </div>
 </div>

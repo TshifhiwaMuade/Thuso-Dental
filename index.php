@@ -19,6 +19,7 @@ $team = practice('team');
 <?php endif ?>
         <a class="button outline" href="treatments.php">See our treatments</a>
       </p>
+      <p class="hero-note">In pain? Walk in during opening hours. You don’t need a booking.</p>
     </div>
     <div class="portraits">
 <?php foreach ($team as $person): ?>
@@ -61,8 +62,9 @@ $team = practice('team');
     </div>
 <?php endif ?>
     <div>
-      <h2>In pain?</h2>
-      <p>Come in during opening hours. You don’t need a booking.</p>
+      <h2>Paying</h2>
+      <p><?= field(practice('payment')) ?></p>
+      <p>We’ll go over the cost with you before we start.</p>
     </div>
   </div>
 </div>
@@ -112,7 +114,7 @@ $team = practice('team');
       </div>
       <div>
         <h3>Book to save waiting</h3>
-        <p>Scaling, whitening, dentures, restorations and orthodontics take longer. If you book, we set the time aside for you.</p>
+        <p>Scaling, whitening, dentures, fillings, crowns, bridges and braces take longer. If you book, we set the time aside for you.</p>
         <ol>
           <li>Send a request with a day that suits you.</li>
           <li>We contact you to agree on a time.</li>

@@ -20,8 +20,6 @@
       <div><dt>Access</dt><dd><?= field(practice('access')) ?></dd></div>
 <?php endif ?>
     </dl>
-    <?= map_link('button') ?>
-
   </div>
 <?php if (shows(practice('hours'))): ?>
   <div class="box">

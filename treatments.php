@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
 $title = 'Treatments at ' . practice('name');
-$description = 'What happens at a scaling, whitening, denture, restoration or orthodontic visit and how to prepare.';
+$description = 'What happens at a scaling, whitening, denture, filling, crown, bridge or braces visit and how to prepare.';
 require __DIR__ . '/inc/header.php';
 ?>
 <div class="page-head">
@@ -10,6 +10,7 @@ require __DIR__ . '/inc/header.php';
     <p>What we do, what happens at each visit and how to prepare.</p>
     <nav class="jump" aria-label="On this page">
       <ul>
+        <li><a href="#toothache">Toothache</a></li>
         <li><a href="#general">General dentistry</a></li>
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
         <li><a href="#<?= e($slug) ?>"><?= e($treatment['name']) ?></a></li>
@@ -36,7 +37,7 @@ require __DIR__ . '/inc/header.php';
 <section class="section tint">
   <div class="wrap">
     <h2>Treatments that take longer</h2>
-    <p>Walk in for any of these during opening hours, or book a time so you don’t have to wait.</p>
+    <p>Walk in for any of these during opening hours, or book a time so you don’t have to wait. We’ll go over the cost with you before we start.</p>
     <div class="treatments">
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
       <article class="treatment" id="<?= e($slug) ?>">
