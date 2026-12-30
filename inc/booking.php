@@ -102,18 +102,18 @@ function booking_message(array $booking): string
     $lines = [
         'Treatment' => treatments('booked')[$booking['treatment']]['name'],
         'Preferred' => (new DateTimeImmutable($booking['date']))->format('l j F Y') . ', ' . mb_strtolower(TIMES_OF_DAY[$booking['time']]),
-        'Patient'   => $booking['visit_for'] === 'me' ? 'The person below' : $booking['patient'],
-        'Name'      => $booking['name'],
+        'Patient'   => $booking['visit_for'] === 'me' ? 'The person who sent this' : $booking['patient'],
+        'Sent by'   => $booking['name'],
         'Phone'     => $booking['phone'],
         'Email'     => $booking['email'] ?: 'Not given',
         'Contact by' => CONTACT_BY[$booking['contact']],
         'Note'      => $booking['note'] ?: 'None',
     ];
-    $text = "New booking request from the website.\nThis is not confirmed until you have contacted the patient.\n\n";
+    $text = "New booking request from the website.\nThis is not confirmed until you have agreed a time with the person who sent it.\n\n";
     foreach ($lines as $label => $line) {
         $text .= "$label: $line\n";
     }
-    return $text . "\nThe patient agreed to the privacy notice on " . date('j F Y \a\t H:i') . ".\n";
+    return $text . "\nThe person who sent this agreed to the privacy notice on " . date('j F Y \a\t H:i') . ".\n";
 }
 
 /** @return array{string, string}|null the to and from addresses, or null if either is missing */
