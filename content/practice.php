@@ -29,7 +29,7 @@ return [
     'street'   => '28 Fatima Bhayat Street',
     'postcode' => '0300',
     'phone'    => '079 242 7343',
-    'whatsapp' => unconfirmed('079 242 7343', 'WhatsApp number'),
+    'whatsapp' => '079 242 7343',
     'email'    => 'thusodental@yahoo.com',
     'facebook' => unconfirmed(null, 'Facebook page'),     // full https:// address
 
