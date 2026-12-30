@@ -2,7 +2,7 @@
 
 A small PHP site for Thuso Dental. There is no build step, framework or database, so it runs on ordinary xneelo web hosting. It needs PHP 8.1 or newer.
 
-Patients can request a booking for five longer treatments only: scaling, whitening, dentures, restorations and orthodontics. Everything else is presented as walk-in.
+Patients can request a booking for five longer treatments only: scaling, whitening, dentures, restorations and orthodontics. Booking is optional: patients can walk in for anything, but may wait.
 
 ## Where things are
 

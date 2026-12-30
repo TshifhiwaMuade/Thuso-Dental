@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
 $title = 'Treatments at ' . practice('name');
-$description = 'What happens at a scaling, whitening, denture, restoration or orthodontic visit, how to prepare, and which visits need no booking.';
+$description = 'What happens at a scaling, whitening, denture, restoration or orthodontic visit and how to prepare.';
 require __DIR__ . '/inc/header.php';
 ?>
 <div class="page-head">
@@ -24,7 +24,7 @@ require __DIR__ . '/inc/header.php';
     <div>
       <section class="treatment" id="general">
         <h2>General dentistry</h2>
-        <p>No booking needed. Come in during opening hours.</p>
+        <p>Come in during opening hours. You don’t need a booking.</p>
         <dl class="walkin">
 <?php foreach (treatments('walkin') as $slug => [$name, $text]): ?>
           <div id="<?= e($slug) ?>"><dt><?= e($name) ?></dt><dd><?= e($text) ?></dd></div>
@@ -46,6 +46,7 @@ require __DIR__ . '/inc/header.php';
           <div><h3>Afterwards</h3><p><?= e($treatment['after']) ?></p></div>
         </div>
         <p><a class="button book" href="book.php?for=<?= e($slug) ?>">Book <?= e(mb_strtolower($treatment['short'])) ?></a></p>
+        <p class="help">Or walk in during opening hours. You may have to wait.</p>
       </section>
 <?php endforeach ?>
     </div>

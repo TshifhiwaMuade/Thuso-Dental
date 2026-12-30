@@ -14,7 +14,7 @@ require __DIR__ . '/inc/header.php';
 <div class="section">
   <div class="wrap">
     <?php require __DIR__ . '/inc/contact-details.php' ?>
-    <p class="after-details">For scaling, whitening, dentures, restorations or orthodontics, you can <a href="book.php">book an appointment online</a>.</p>
+    <p class="after-details">You don’t need a booking to see us. If you’re coming for scaling, whitening, dentures, restorations or orthodontics, you can <a href="book.php">book a time online</a> to avoid a wait.</p>
     <?= emergency_notice() ?>
 
   </div>

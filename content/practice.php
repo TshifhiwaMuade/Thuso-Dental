@@ -22,8 +22,8 @@ return [
     // The practice's story on the About us page, one line per paragraph.
     'story'    => [
         'Thuso Dental Services is a family-run practice that opened in Rustenburg in 1998. We’ve been looking after people’s teeth here ever since, from small children at their first check-up to grandparents who need dentures.',
-        'If something hurts, come in. You don’t need a booking for that, or for a check-up. We’ll find out what’s causing the problem, talk you through how it can be treated, and go over the cost with you before we start.',
-        'Scaling, whitening, dentures, braces, fillings and crowns take longer, so please book those ahead.',
+        'If something hurts, come in. You never need a booking to see us. We’ll find out what’s causing the problem, talk you through how it can be treated, and go over the cost with you before we start.',
+        'Some treatments take longer, such as scaling, whitening, dentures, crowns and braces. You can walk in for those too, but you may have to wait. If you’d rather not, book a time before you come.',
     ],
     'town'     => 'Rustenburg',
     'address'  => '28 Fatima Bhayat Street, Rustenburg, 0300',

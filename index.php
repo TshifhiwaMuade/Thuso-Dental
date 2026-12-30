@@ -59,7 +59,7 @@ $team = practice('team');
 <?php endif ?>
     <div>
       <h2>In pain?</h2>
-      <p>Come in during opening hours. You don’t need a booking for toothache or a broken tooth.</p>
+      <p>Come in during opening hours. You don’t need a booking.</p>
     </div>
   </div>
 </div>
@@ -104,12 +104,12 @@ $team = practice('team');
     <h2>Do I need an appointment?</h2>
     <div class="columns">
       <div>
-        <h3>Just come in</h3>
-        <p>Check-ups, toothache, extractions and children’s visits need no booking. Come in during opening hours.</p>
+        <h3>No, you can walk in</h3>
+        <p>Come in during opening hours for anything, from toothache to a scaling or a first visit about braces. If we’re busy, you may have to wait.</p>
       </div>
       <div>
-        <h3>Book ahead</h3>
-        <p>Scaling, whitening, dentures, restorations and orthodontics take longer, so we set the time aside for you.</p>
+        <h3>Book to save waiting</h3>
+        <p>Scaling, whitening, dentures, restorations and orthodontics take longer. If you book, we set the time aside for you.</p>
         <ol>
           <li>Send a request with a day that suits you.</li>
           <li>We contact you to agree on a time.</li>

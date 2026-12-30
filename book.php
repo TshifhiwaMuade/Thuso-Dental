@@ -72,7 +72,7 @@ require __DIR__ . '/inc/header.php';
 <div class="page-head">
   <div class="wrap">
     <h1>Book an appointment</h1>
-    <p>This is for the five longer treatments. In pain, or need a check-up? <a href="treatments.php#general">Walk in instead</a>.</p>
+    <p>These treatments take longer, so booking saves you a wait. You can also walk in for any of them during opening hours. In pain? Don’t wait for a booking, come in.</p>
   </div>
 </div>
 <div class="section">

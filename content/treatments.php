@@ -1,6 +1,6 @@
 <?php
 /**
- * 'booked' treatments can be requested online. 'walkin' ones cannot.
+ * Patients can walk in for everything. 'booked' treatments take longer, so they can also be requested online.
  */
 return [
     'booked' => [
