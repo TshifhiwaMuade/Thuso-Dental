@@ -8,12 +8,7 @@ require __DIR__ . '/inc/header.php';
   <div class="wrap">
     <h1>Treatments</h1>
     <p>What we do, what happens at each visit and how to prepare.</p>
-  </div>
-</div>
-
-<div class="section">
-  <div class="wrap with-side">
-    <nav class="side" aria-label="On this page">
+    <nav class="jump" aria-label="On this page">
       <ul>
         <li><a href="#general">General dentistry</a></li>
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
@@ -21,35 +16,46 @@ require __DIR__ . '/inc/header.php';
 <?php endforeach ?>
       </ul>
     </nav>
-    <div>
-      <section class="treatment" id="general">
-        <h2>General dentistry</h2>
-        <p>Come in during opening hours. You don’t need a booking.</p>
-        <dl class="walkin">
-<?php foreach (treatments('walkin') as $slug => [$name, $text]): ?>
-          <div id="<?= e($slug) ?>"><dt><?= e($name) ?></dt><dd><?= e($text) ?></dd></div>
-<?php endforeach ?>
-        </dl>
-        <?= emergency_notice() ?>
+  </div>
+</div>
 
-      </section>
+<section class="section" id="general">
+  <div class="wrap">
+    <h2>General dentistry</h2>
+    <p>Come in during opening hours. You don’t need a booking.</p>
+    <dl class="walkin">
+<?php foreach (treatments('walkin') as $slug => [$name, $text]): ?>
+      <div id="<?= e($slug) ?>"><dt><?= e($name) ?></dt><dd><?= e($text) ?></dd></div>
+<?php endforeach ?>
+    </dl>
+    <?= emergency_notice() ?>
+
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <h2>Treatments that take longer</h2>
+    <p>Walk in for any of these during opening hours, or book a time so you don’t have to wait.</p>
+    <div class="treatments">
 <?php foreach (treatments('booked') as $slug => $treatment): ?>
-      <section class="treatment" id="<?= e($slug) ?>">
-        <h2><?= e($treatment['name']) ?></h2>
-        <p><?= e($treatment['what']) ?></p>
-<?php if (isset($treatment['photo'])): ?>
-        <img src="<?= e($treatment['photo']['file']) ?>" alt="<?= e($treatment['photo']['alt']) ?>" width="400" height="267" loading="lazy">
-<?php endif ?>
-        <div class="stages">
-          <div><h3>At the visit</h3><p><?= e($treatment['visit']) ?></p></div>
-          <div><h3>Before you come</h3><p><?= e($treatment['prep']) ?></p></div>
-          <div><h3>Afterwards</h3><p><?= e($treatment['after']) ?></p></div>
+      <article class="treatment" id="<?= e($slug) ?>">
+        <div class="treatment-art">
+          <img src="assets/images/treatments/<?= e($slug) ?>.svg" alt="" width="480" height="360" loading="lazy">
         </div>
-        <p><a class="button book" href="book.php?for=<?= e($slug) ?>">Book <?= e(mb_strtolower($treatment['short'])) ?></a></p>
-        <p class="help">Or walk in during opening hours. You may have to wait.</p>
-      </section>
+        <div class="treatment-text">
+          <h3><?= e($treatment['name']) ?></h3>
+          <p><?= e($treatment['what']) ?></p>
+          <dl>
+            <div><dt>At the visit</dt><dd><?= e($treatment['visit']) ?></dd></div>
+            <div><dt>Before you come</dt><dd><?= e($treatment['prep']) ?></dd></div>
+            <div><dt>Afterwards</dt><dd><?= e($treatment['after']) ?></dd></div>
+          </dl>
+          <a class="button outline" href="book.php?for=<?= e($slug) ?>">Book <?= e(mb_strtolower($treatment['short'])) ?></a>
+        </div>
+      </article>
 <?php endforeach ?>
     </div>
   </div>
-</div>
+</section>
 <?php require __DIR__ . '/inc/footer.php';

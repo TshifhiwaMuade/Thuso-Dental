@@ -54,6 +54,9 @@ $team = practice('team');
     <div>
       <h2>Where to find us</h2>
       <p><?= field(practice('address')) ?></p>
+<?php if (shows(practice('access'))): ?>
+      <p><?= field(practice('access')) ?></p>
+<?php endif ?>
       <p><?= map_link() ?></p>
     </div>
 <?php endif ?>
