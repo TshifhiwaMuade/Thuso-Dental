@@ -19,6 +19,12 @@ return [
     'founded'  => 1998,
     'url'      => unconfirmed(null, 'domain name'),
     'summary'  => 'A family dental practice in Rustenburg for check-ups, toothache, fillings, extractions, scaling, whitening, dentures and orthodontics.',
+    // The practice's story on the About us page, one line per paragraph.
+    'story'    => [
+        'Thuso Dental Services is a family-run practice that opened in Rustenburg in 1998. We’ve been looking after people’s teeth here ever since, from small children at their first check-up to grandparents who need dentures.',
+        'If something hurts, come in. You don’t need a booking for that, or for a check-up. We’ll find out what’s causing the problem, talk you through how it can be treated, and go over the cost with you before we start.',
+        'Scaling, whitening, dentures, braces, fillings and crowns take longer, so please book those ahead.',
+    ],
     'town'     => 'Rustenburg',
     'address'  => '28 Fatima Bhayat Street, Rustenburg, 0300',
     'phone'    => '079 242 7343',
@@ -49,7 +55,7 @@ return [
             'role'            => 'Founder',
             'qualifications'  => 'BDT (MEDUNSA), MPhil (Stell), MSc Med (Wits), PhD (UKZN)',
             'practice_number' => '9500022',
-            'bio'             => 'Started the practice in 1998.',
+            'bio'             => 'Dr Ndivhoniswani Elphus Muade opened the practice in 1998 and still treats patients here. Over the years he has watched his young patients grow up. Some of them are parents now, and they bring their own children to him.',
         ],
         [
             'name'            => 'Dr Rotshidzwa Muade',
@@ -57,7 +63,7 @@ return [
             'role'            => 'Dentist',
             'qualifications'  => 'BDS (SMU)',
             'practice_number' => '1192930',
-            'bio'             => 'Joined the practice in 2023.',
+            'bio'             => 'Dr Rotshidzwa Muade studied dentistry at Sefako Makgatho Health Sciences University and joined the practice in 2023. He’s the younger of our two doctors, and he has brought new energy to the work his family has been doing in Rustenburg since 1998. Both doctors see patients here, whether your family has been coming for years or this is your first visit.',
         ],
     ],
 

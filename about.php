@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
 $title = 'About ' . practice('name');
-$description = 'The doctors at ' . practice('name') . ', what to bring to your visit and how paying works.';
+$description = 'The story of ' . practice('name') . ', the doctors, what to bring to your visit and how paying works.';
 require __DIR__ . '/inc/header.php';
 ?>
 <div class="page-head">
@@ -13,7 +13,15 @@ require __DIR__ . '/inc/header.php';
 
 <div class="section">
   <div class="wrap">
-    <img class="team-photo" src="<?= e(practice('team_photo')) ?>" alt="Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery" width="1600" height="1000">
+    <div class="story">
+      <div>
+        <h2>Our practice</h2>
+<?php foreach (practice('story') as $paragraph): ?>
+        <p><?= e($paragraph) ?></p>
+<?php endforeach ?>
+      </div>
+      <img src="<?= e(practice('team_photo')) ?>" alt="Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery" width="1600" height="1000">
+    </div>
     <h2>The doctors</h2>
     <?php require __DIR__ . '/inc/team.php' ?>
   </div>
