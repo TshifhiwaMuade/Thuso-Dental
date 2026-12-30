@@ -84,7 +84,7 @@ require __DIR__ . '/inc/header.php';
 <div class="page-head">
   <div class="wrap">
     <h1>Book an appointment</h1>
-    <p>For a check-up, toothache or anything else, just walk in. Book here if you’d like a set time for one of these longer treatments. You can walk in for those too, but you may have to wait.</p>
+    <p>For a check-up, toothache or anything else, just walk in.<?= $closed ? '' : ' Book here if you’d like a set time for one of these longer treatments. You can walk in for those too, but you may have to wait.' ?></p>
   </div>
 </div>
 <div class="section">

@@ -1,7 +1,8 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:max(120px,8rem)}
-body{margin:0;background:var(--white);color:var(--text);font:1.0625rem/1.65 var(--body);overflow-wrap:break-word}
+body{margin:0;background:var(--white);color:var(--text);font:1.0625rem/1.65 var(--body)}
 h1,h2,h3,legend{margin:0 0 .6em;color:var(--navy);font-family:var(--display);font-weight:700;text-wrap:balance}
+h1,h2,h3,figcaption{overflow-wrap:break-word}
 h1{font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.12;letter-spacing:-.015em}
 h2{font-size:clamp(1.65rem,2.6vw,2.2rem);line-height:1.2}
 h3{font-size:1.2rem;line-height:1.35}
@@ -71,7 +72,8 @@ p+.actions{margin-top:1.75rem}
 .hero .wrap{display:grid;gap:2rem;padding-block:clamp(1.75rem,4vw,3.5rem)}
 .hero-text p:not(.actions){font-size:1.1875rem}
 .hero-text p.hero-note{color:var(--muted);font-size:1.0625rem}
-.portraits{display:grid;grid-template-columns:repeat(2,minmax(0,270px));align-content:start;gap:1rem}
+.portraits{display:flex;flex-wrap:wrap;align-content:start;gap:1rem}
+.portraits figure{flex:1 1 7.5em;max-width:270px}
 .portraits img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .portraits figcaption{display:grid;margin-top:.6rem;color:var(--muted);font-size:.875rem;line-height:1.45}
 .portraits strong{color:var(--navy);font-size:.9375rem;font-weight:600;text-wrap:balance}
@@ -81,11 +83,11 @@ p+.actions{margin-top:1.75rem}
 .facts h2{margin-bottom:.5rem;font-size:1.2rem}
 
 /* Lists with lines */
-.rows>div{display:grid;grid-template-columns:min(7.5rem,55%) minmax(0,1fr);gap:0 1rem;padding-block:.75rem;border-bottom:1px solid var(--line)}
+.rows>div{display:flex;flex-wrap:wrap;gap:0 1rem;padding-block:.75rem;border-bottom:1px solid var(--line)}
 .rows>div:first-child{border-top:1px solid var(--line)}
-.rows dt{color:var(--navy);font-weight:600}
-.rows.stacked>div{grid-template-columns:minmax(0,1fr)}
-.rows dd{overflow-wrap:anywhere}
+.rows dt{flex:0 0 min(7.5rem,55%);color:var(--navy);font-weight:600}
+.rows dd{flex:1 1 8em;overflow-wrap:anywhere}
+.rows.stacked>div>*{flex-basis:100%}
 .link-rows{padding:0;list-style:none;border-top:1px solid var(--line)}
 .link-rows li{margin:0;border-bottom:1px solid var(--line)}
 .link-rows a{display:flex;align-items:center;min-height:48px;padding-block:.5rem;text-decoration:none}
@@ -137,7 +139,7 @@ p+ol{margin-top:1rem}
 .treatment{display:grid;overflow:clip;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
 .treatment-art{display:flex;align-items:center;justify-content:center;padding:1.25rem;background:var(--tint-deep)}
 .treatment-art img{width:100%;max-width:240px;border-radius:0}
-.treatment-text{padding:1.5rem 1.25rem}
+.treatment-text{padding:1.5rem min(1.25rem,20px)}
 .treatment h3{font-size:1.6rem;line-height:1.25}
 .treatment dl{margin:1.5rem 0 .75rem}
 .treatment dl>div{display:grid;gap:.15rem 1rem;padding-block:.75rem;border-top:1px solid var(--line)}
@@ -194,8 +196,10 @@ legend+.label{margin-top:0}
   .contact-actions{flex-direction:row}
   .walkin{grid-template-columns:repeat(2,minmax(0,1fr))}
   .jump ul{display:flex;flex-wrap:wrap}
-  .treatment-text{padding:2rem}
-  .treatment dl>div{grid-template-columns:8.5rem minmax(0,1fr)}
+  .treatment-text{padding:2rem min(2rem,40px)}
+  .treatment dl>div{display:flex;flex-wrap:wrap}
+  .treatment dt{flex:0 0 8.5rem}
+  .treatment dd{flex:1 1 11em}
   .site-footer .wrap:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:700px){
@@ -204,6 +208,8 @@ legend+.label{margin-top:0}
   .utility-hours span+span::before{content:"and "}
   .columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
   .columns.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+}
+@media(min-width:43.75em){
   .contact-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
 }
 @media(min-width:800px){
@@ -214,7 +220,7 @@ legend+.label{margin-top:0}
 }
 @media(min-width:900px){
   .walkin{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .treatment-text{padding:2.5rem}
+  .treatment-text{padding:2.5rem min(2.5rem,40px)}
   .story{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem;align-items:center}
   .utility-address{display:block}
   .facts{display:flex}
@@ -223,8 +229,11 @@ legend+.label{margin-top:0}
   .facts>div+div{border-top:0;border-left:1px solid var(--line)}
   .js .menu-button,.call-button{display:none}
   .brand{flex:none}
-  .site-header nav,.js .site-header nav:not(.open){display:flex;flex-direction:row;align-items:center;gap:clamp(1rem,2.2vw,2rem);width:auto;padding:0}
+  .site-header nav,.js .site-header nav:not(.open){display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:clamp(1rem,2.2vw,2rem);width:auto;padding:0}
   .site-header nav .button{margin:0}
+}
+/* In em, so large text keeps two footer columns. */
+@media(min-width:56.25em){
   .site-footer .wrap:first-child{grid-template-columns:1.1fr 1.2fr 1.3fr .9fr}
 }
 /* A sticky header would fill too much of a short or zoomed-in screen. */
