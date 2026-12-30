@@ -5,7 +5,11 @@
  *
  *   php tools/build-preview.php /path/to/output
  */
-$out = $argv[1] ?? exit("Usage: php tools/build-preview.php <output folder>\n");
+if (!isset($argv[1])) {
+    fwrite(STDERR, "Usage: php tools/build-preview.php <output folder>\n");
+    exit(1);
+}
+$out = $argv[1];
 $root = dirname(__DIR__);
 @mkdir($out, 0777, true);
 
@@ -33,7 +37,8 @@ foreach (['index', 'about', 'treatments', 'contact', 'book', 'privacy'] as $page
     $code = '$_SERVER["REQUEST_METHOD"]="GET";$_SERVER["SCRIPT_NAME"]="/' . $page . '.php";require ' . var_export("$root/$page.php", true) . ';';
     exec(escapeshellarg(PHP_BINARY) . ' -d display_errors=stderr -r ' . escapeshellarg($code), $lines, $status);
     if ($status !== 0) {
-        exit("Could not render $page.php\n");
+        fwrite(STDERR, "Could not render $page.php\n");
+        exit(1);
     }
     $html = implode("\n", $lines);
     $lines = [];
@@ -41,13 +46,19 @@ foreach (['index', 'about', 'treatments', 'contact', 'book', 'privacy'] as $page
     $html = preg_replace('/<link rel="preload"[^>]*>\n?/', '', $html);
     $html = preg_replace('/href="book\.php\?for=([a-z-]+)"/', 'href="book.html#$1"', $html);
     $html = preg_replace('/(href|action)="([a-z]+)\.php/', '$1="$2.html', $html);
-    file_put_contents("$out/$page.html", str_replace('</body>', "$script\n</body>", $html));
+    if (@file_put_contents("$out/$page.html", str_replace('</body>', "$script\n</body>", $html)) === false) {
+        fwrite(STDERR, "Could not write $out/$page.html\n");
+        exit(1);
+    }
 }
 
 $assets = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$root/assets", FilesystemIterator::SKIP_DOTS));
 foreach ($assets as $file) {
     $target = $out . substr($file->getPathname(), strlen($root));
     @mkdir(dirname($target), 0777, true);
-    copy($file->getPathname(), $target);
+    if (!@copy($file->getPathname(), $target)) {
+        fwrite(STDERR, "Could not write $target\n");
+        exit(1);
+    }
 }
 echo "Preview written to $out\n";

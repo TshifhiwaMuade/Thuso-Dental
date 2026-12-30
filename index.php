@@ -50,10 +50,10 @@ $team = practice('team');
 
     </div>
 <?php endif ?>
-<?php if (shows(practice('address'))): ?>
+<?php if (shows(address())): ?>
     <div>
       <h2>Where to find us</h2>
-      <p><?= field(practice('address')) ?></p>
+      <p><?= field(address()) ?></p>
 <?php if (shows(practice('access'))): ?>
       <p><?= field(practice('access')) ?></p>
 <?php endif ?>
@@ -147,7 +147,7 @@ $team = practice('team');
 <?php if (!practice('open_on_public_holidays')): ?>
       <details>
         <summary>Are you open on public holidays?</summary>
-        <p>No. We’re closed on Sundays and public holidays.</p>
+        <p>No. We’re closed on public holidays.</p>
       </details>
 <?php endif ?>
     </div>

@@ -5,17 +5,17 @@
       <p class="footer-name"><?= e(practice('name')) ?></p>
       <p><?= e(practice('tagline')) ?></p>
     </div>
-<?php if (shows(practice('address')) || shows(practice('phone')) || shows(practice('email')) || value(practice('facebook'))): ?>
+<?php if (shows(address()) || shows(practice('phone')) || shows(practice('email')) || value(practice('facebook'))): ?>
     <div>
       <h2>Contact</h2>
-<?php if (shows(practice('address'))): ?>
-      <p><?= field(practice('address')) ?></p>
+<?php if (shows(address())): ?>
+      <p><?= field(address()) ?></p>
 <?php endif ?>
 <?php if (shows(practice('phone'))): ?>
       <p><?= phone_link() ?></p>
 <?php endif ?>
-<?php if (shows(practice('email'))): $email = value(practice('email')); ?>
-      <p><?= $email ? '<a href="mailto:' . e($email) . '">' . field(practice('email')) . '</a>' : field(practice('email')) ?></p>
+<?php if (shows(practice('email'))): ?>
+      <p><?= email_link() ?></p>
 <?php endif ?>
 <?php if ($facebook = value(practice('facebook'))): ?>
       <p><a href="<?= e($facebook) ?>">Facebook</a></p>

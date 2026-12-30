@@ -16,11 +16,13 @@ require __DIR__ . '/inc/header.php';
   <p><span class="tbc">The practice should review this notice before the site goes live.</span></p>
 <?php endif ?>
   <h2>What we collect</h2>
-  <p>The booking form asks for your name, contact details, the treatment you want and when you’d like to come. You can add a note. The treatment you choose counts as health information, so we ask for your consent before you send it.</p>
+  <p>The booking form asks for your name, contact details, the treatment you want, whether the visit is for you or someone you look after, and when you’d like to come. You can add a note. The treatment you choose counts as health information, so we ask for your consent before you send it.</p>
   <h2>Why we collect it</h2>
   <p>Only to arrange your visit. We don’t use it for marketing and we don’t sell it. If you’d rather not send it online, you can contact or visit the practice instead.</p>
   <h2>Where it goes</h2>
-  <p>Your request is emailed to the practice. The website itself doesn’t keep a copy. Our hosting and email provider handles the message on our behalf. Please leave your medical history out of the form and tell the dentist in person.</p>
+  <p>Your request is emailed to the practice. The website itself doesn’t keep a copy of your request. Our hosting and email provider handles the message on our behalf. Please leave your medical history out of the form and tell us in person.</p>
+  <h2>What the website records</h2>
+  <p>To stop spam, the site briefly keeps a coded form of your internet address and the times you sent the form. Our hosting provider also keeps standard server logs, which can show the pages you opened, including a treatment you picked to book.</p>
   <h2>Cookies</h2>
   <p>The booking page uses one cookie to protect the form from misuse. It goes when you close your browser. There are no advertising or tracking cookies.</p>
   <h2>Your rights</h2>

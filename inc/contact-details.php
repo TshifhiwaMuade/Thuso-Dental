@@ -4,8 +4,8 @@
 <div class="contact-details">
   <div>
     <dl class="rows">
-<?php if (shows(practice('address'))): ?>
-      <div><dt>Address</dt><dd><?= field(practice('address')) ?></dd></div>
+<?php if (shows(address())): ?>
+      <div><dt>Address</dt><dd><?= field(address()) ?></dd></div>
 <?php endif ?>
 <?php if (shows(practice('phone'))): ?>
       <div><dt>Phone</dt><dd><?= phone_link() ?></dd></div>
@@ -13,8 +13,8 @@
 <?php if (shows(practice('whatsapp'))): ?>
       <div><dt>WhatsApp</dt><dd><?= whatsapp_link() ?></dd></div>
 <?php endif ?>
-<?php if (shows(practice('email'))): $email = value(practice('email')); ?>
-      <div><dt>Email</dt><dd><?= $email ? '<a href="mailto:' . e($email) . '">' . field(practice('email')) . '</a>' : field(practice('email')) ?></dd></div>
+<?php if (shows(practice('email'))): ?>
+      <div><dt>Email</dt><dd><?= email_link() ?></dd></div>
 <?php endif ?>
 <?php if (shows(practice('access'))): ?>
       <div><dt>Access</dt><dd><?= field(practice('access')) ?></dd></div>

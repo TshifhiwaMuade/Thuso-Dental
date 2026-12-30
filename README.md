@@ -1,6 +1,6 @@
 # Thuso Dental website
 
-A small PHP site for Thuso Dental. There is no build step, framework or database, so it runs on ordinary xneelo web hosting. It needs PHP 8.1 or newer.
+A small PHP site for Thuso Dental. There is no build step, framework or database, so it runs on ordinary xneelo web hosting. It needs PHP 8.1 or newer with the mbstring extension.
 
 Patients can request a booking for five longer treatments only: scaling, whitening, dentures, restorations and orthodontics. Booking is optional: patients can walk in for anything, but may wait.
 
@@ -39,7 +39,9 @@ php -S localhost:8000
 4. Have the practice read the treatment text and the privacy notice.
 5. Upload everything except `.git`, `tools` and `README.md` to the site's public folder. Include the `.htaccess` files, which file managers often hide.
 6. Once the SSL certificate works, turn on the HTTPS lines in `.htaccess`.
-7. Send a test booking and check that it arrives, including in the spam folder. If it doesn't, ask xneelo support about sending mail from PHP.
+7. Send a test booking and check that it arrives, including in the spam folder. If it doesn't, ask xneelo support about sending mail from PHP. Also check that an `http://` address redirects to `https://`.
+
+If every page gives a 500 error, remove the `Options -Indexes` line from `.htaccess`.
 
 ## Content rules for dentists
 
@@ -47,7 +49,7 @@ HPCSA rules forbid canvassing and touting. Leave out testimonials, star ratings,
 
 ## Booking requests
 
-A request is emailed and not stored on the server. The practice contacts the patient to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
+A request is emailed and the website keeps no copy of it. The server does keep a session for the form and, to limit spam, a short-lived record of send times under a coded form of the sender’s internet address. The practice contacts the patient to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
 
 ## Using this for another business
 

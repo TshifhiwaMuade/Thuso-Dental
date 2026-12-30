@@ -3,6 +3,8 @@
 $page = basename($_SERVER['SCRIPT_NAME'], '.php');
 $nav = ['index' => 'Home', 'about' => 'About us', 'treatments' => 'Treatments', 'contact' => 'Contact'];
 $site_url = value(practice('url'));
+// With a base address set, a bare #main would leave the current page.
+$skip = (isset($base) ? '/' . ltrim($_SERVER['REQUEST_URI'] ?? '', '/\\') : '') . '#main';
 ?>
 <!DOCTYPE html>
 <html lang="en-ZA">
@@ -17,7 +19,7 @@ $site_url = value(practice('url'));
 <?php if (practice('draft')): ?>
 <meta name="robots" content="noindex">
 <?php endif ?>
-<?php if ($site_url): ?>
+<?php if ($site_url && $page !== '404'): ?>
 <link rel="canonical" href="<?= e(rtrim($site_url, '/') . ($page === 'index' ? '/' : "/$page.php")) ?>">
 <?php endif ?>
 <meta property="og:type" content="website">
@@ -38,14 +40,14 @@ $site_url = value(practice('url'));
 <script src="assets/js/menu.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="<?= e($skip) ?>">Skip to content</a>
 <?php if (practice('draft')): ?>
 <p class="draft-note">Draft. Details with a <span class="tbc">dotted outline</span> still need the practice’s confirmation.</p>
 <?php endif ?>
 <div class="utility">
   <div class="wrap">
-<?php if (shows(practice('address'))): ?>
-    <p class="utility-address"><?= field(practice('address')) ?></p>
+<?php if (shows(address())): ?>
+    <p class="utility-address"><?= field(address()) ?></p>
 <?php endif ?>
     <div class="utility-contact">
 <?php if (shows(practice('hours'))): ?>

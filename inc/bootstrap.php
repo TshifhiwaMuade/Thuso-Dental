@@ -1,7 +1,7 @@
 <?php
-declare(strict_types=1);
-
 date_default_timezone_set('Africa/Johannesburg');
+
+const WEEKDAYS = [1 => 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 /** A value from content/practice.php that is missing or has not been checked. */
 final class Unconfirmed
@@ -26,6 +26,11 @@ function treatments(string $kind): array
     static $treatments = null;
     $treatments ??= require __DIR__ . '/../content/treatments.php';
     return $treatments[$kind];
+}
+
+// Visitors to the live site shouldn't see PHP's messages; they still reach the error log.
+if (!practice('draft')) {
+    ini_set('display_errors', '0');
 }
 
 function e(string $text): string
@@ -62,6 +67,15 @@ function field(mixed $field): string
         : '<span class="tbc" title="Please confirm: ' . e($field->what) . '">' . e((string) $field->value) . '</span>';
 }
 
+/** "street, town, postcode", unconfirmed while any part of it is. */
+function address(): string|Unconfirmed
+{
+    $parts = [practice('street'), practice('town'), practice('postcode')];
+    $values = array_map(fn (mixed $part): mixed => $part instanceof Unconfirmed ? $part->value : $part, $parts);
+    $text = in_array(null, $values, true) ? null : implode(', ', $values);
+    return $text === null || $values !== $parts ? new Unconfirmed($text, 'address') : $text;
+}
+
 /** A South African number in international form: 015 123 4567 becomes 27151234567. */
 function international(string $number): string
 {
@@ -84,18 +98,25 @@ function whatsapp_link(): string
         : '<a href="https://wa.me/' . e(international($number)) . '">' . field(practice('whatsapp')) . '</a>';
 }
 
+function email_link(): string
+{
+    $email = value(practice('email'));
+    return $email === null
+        ? field(practice('email'))
+        : '<a href="mailto:' . e($email) . '">' . field(practice('email')) . '</a>';
+}
+
 /** Opening hours with neighbouring days that match joined up: ['Monday to Friday' => '08:00 to 17:00']. */
 function hours_by_range(): array
 {
-    $days = [1 => 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     $groups = [];
     foreach (value(practice('hours')) ?? [] as $day => $times) {
         $text = $times ? "$times[0] to $times[1]" : 'Closed';
         $last = array_key_last($groups);
         if ($last !== null && $groups[$last]['text'] === $text) {
-            $groups[$last]['to'] = $days[$day];
+            $groups[$last]['to'] = WEEKDAYS[$day];
         } else {
-            $groups[] = ['from' => $days[$day], 'to' => $days[$day], 'text' => $text];
+            $groups[] = ['from' => WEEKDAYS[$day], 'to' => WEEKDAYS[$day], 'text' => $text];
         }
     }
     $ranges = [];
@@ -109,7 +130,7 @@ function hours_by_range(): array
 /** A link to the address on Google Maps, or nothing while there is no address. */
 function map_link(string $class = ''): string
 {
-    $address = value(practice('address'));
+    $address = value(address());
     if ($address === null) {
         return '';
     }

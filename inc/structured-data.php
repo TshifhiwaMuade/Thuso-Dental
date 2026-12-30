@@ -3,16 +3,15 @@
 function structured_data(): string
 {
     $confirmed = fn (string $key): mixed => practice($key) instanceof Unconfirmed ? null : practice($key);
-    $days = [1 => 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
     $hours = [];
     foreach ($confirmed('hours') ?? [] as $day => $times) {
         if ($times) {
-            $hours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $days[$day], 'opens' => $times[0], 'closes' => $times[1]];
+            $hours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => WEEKDAYS[$day], 'opens' => $times[0], 'closes' => $times[1]];
         }
     }
     $phone = $confirmed('phone');
-    $address = $confirmed('address');
+    $address = address() instanceof Unconfirmed ? null : address();
 
     return json_encode(array_filter([
         '@context' => 'https://schema.org',
@@ -23,7 +22,13 @@ function structured_data(): string
         'url' => $confirmed('url'),
         'telephone' => $phone ? '+' . international($phone) : null,
         'email' => $confirmed('email'),
-        'address' => $address ? ['@type' => 'PostalAddress', 'streetAddress' => $address, 'addressLocality' => $confirmed('town'), 'addressCountry' => 'ZA'] : null,
+        'address' => $address ? [
+            '@type' => 'PostalAddress',
+            'streetAddress' => practice('street'),
+            'addressLocality' => practice('town'),
+            'postalCode' => practice('postcode'),
+            'addressCountry' => 'ZA',
+        ] : null,
         'openingHoursSpecification' => $hours ?: null,
         'sameAs' => $confirmed('facebook'),
     ]), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR);

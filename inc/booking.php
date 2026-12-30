@@ -1,5 +1,8 @@
 <?php
-/** Checks and sends booking requests. Nothing is stored on the server. */
+/**
+ * Checks and sends booking requests. A request is emailed, not saved. The server
+ * keeps only the form's session and a short-lived record of send times.
+ */
 
 require __DIR__ . '/holidays.php';
 
@@ -70,7 +73,7 @@ function booking_errors(array $booking, DateTimeImmutable $today): array
         $errors['name'] = 'Enter your name.';
     }
     $digits = preg_replace('/\D/', '', $booking['phone']);
-    if (!preg_match('/^(0\d{9}|(00)?27\d{9})$/', $digits)) {
+    if (!preg_match('/^(0|(00)?270?)[1-8]\d{8}$/', $digits)) {
         $errors['phone'] = 'Enter a South African number, such as 071 234 5678.';
     }
     if ($booking['email'] !== '' && !filter_var($booking['email'], FILTER_VALIDATE_EMAIL)) {
@@ -106,14 +109,22 @@ function booking_message(array $booking): string
     return $text . "\nThe patient agreed to the privacy notice on " . date('j F Y \a\t H:i') . ".\n";
 }
 
-function send_booking(array $booking): bool
+/** @return array{string, string}|null the to and from addresses, or null if either is missing */
+function booking_mailboxes(): ?array
 {
     $to = value(practice('booking_to'));
     $from = value(practice('booking_from'));
-    if (!$to || !$from) {
+    return $to && $from ? [$to, $from] : null;
+}
+
+function send_booking(array $booking): bool
+{
+    $mailboxes = booking_mailboxes();
+    if (!$mailboxes) {
         error_log('Booking not sent: set booking_to and booking_from in content/practice.php');
         return false;
     }
+    [$to, $from] = $mailboxes;
     // The treatment stays out of the subject line, where it could show on a locked screen.
     $headers = [
         'From' => mb_encode_mimeheader(practice('name') . ' website', 'UTF-8') . " <$from>",
@@ -123,13 +134,17 @@ function send_booking(array $booking): bool
     if ($booking['email'] !== '') {
         $headers['Reply-To'] = $booking['email'];
     }
-    return mail(
+    $sent = mail(
         $to,
         mb_encode_mimeheader('Booking request from ' . $booking['name'], 'UTF-8'),
         chunk_split(base64_encode(booking_message($booking))),
         $headers,
         '-f' . $from
     );
+    if (!$sent) {
+        error_log('Booking not sent: mail() returned false');
+    }
+    return $sent;
 }
 
 /**
@@ -138,15 +153,25 @@ function send_booking(array $booking): bool
  */
 function too_many_requests(string $ip): bool
 {
-    $file = sys_get_temp_dir() . '/booking-' . hash('sha256', __DIR__ . $ip);
+    // The temporary folder may be shared, so the name says which site a file belongs to.
+    $prefix = sys_get_temp_dir() . '/booking-' . substr(hash('sha256', __DIR__), 0, 16) . '-';
+    foreach (glob($prefix . '*') ?: [] as $old) {
+        if (@filemtime($old) < time() - 3600) {
+            @unlink($old);
+        }
+    }
+    $file = $prefix . hash('sha256', __DIR__ . $ip);
     $recent = array_filter(
-        is_file($file) ? file($file, FILE_IGNORE_NEW_LINES) : [],
+        is_file($file) ? (@file($file, FILE_IGNORE_NEW_LINES) ?: []) : [],
         fn (string $time): bool => (int) $time > time() - 3600
     );
     if (count($recent) >= 20) {
+        error_log('Booking not sent: rate limit reached');
         return true;
     }
     $recent[] = (string) time();
-    file_put_contents($file, implode("\n", $recent), LOCK_EX);
+    if (@file_put_contents($file, implode("\n", $recent), LOCK_EX) === false) {
+        error_log('Booking rate limit: could not write to the temporary folder');
+    }
     return false;
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Everything specific to this practice lives here and in treatments.php.
+ * This practice’s details live here, its treatments in treatments.php.
  *
  * unconfirmed('value', 'what it is')  a value nobody has checked yet
  * unconfirmed(null, 'what it is')     a value we do not have yet
@@ -26,7 +26,8 @@ return [
         'Some treatments take longer, such as scaling, whitening, dentures, crowns and braces. You can walk in for those too, but you may have to wait. If you’d rather not, book a time before you come.',
     ],
     'town'     => 'Rustenburg',
-    'address'  => '28 Fatima Bhayat Street, Rustenburg, 0300',
+    'street'   => '28 Fatima Bhayat Street',
+    'postcode' => '0300',
     'phone'    => '079 242 7343',
     'whatsapp' => unconfirmed('079 242 7343', 'WhatsApp number'),
     'email'    => 'thusodental@yahoo.com',
