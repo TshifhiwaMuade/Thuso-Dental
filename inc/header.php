@@ -73,6 +73,9 @@ foreach (hours_by_range() as $days => $times) {
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.php"><img src="assets/images/logo.png" alt="<?= e(practice('name')) ?>, home" width="357" height="85"></a>
+<?php if ($phone = value(practice('phone'))): ?>
+    <a class="call-button<?= practice('phone') instanceof Unconfirmed ? ' tbc-block' : '' ?>" href="tel:+<?= e(international($phone)) ?>" aria-label="Call <?= e($phone) ?>">Call</a>
+<?php endif ?>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
     <nav id="site-nav" aria-label="Main">
 <?php foreach ($nav as $target => $label): ?>

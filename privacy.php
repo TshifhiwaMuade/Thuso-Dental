@@ -16,7 +16,7 @@ require __DIR__ . '/inc/header.php';
   <p><span class="tbc">The practice should review this notice before the site goes live.</span></p>
 <?php endif ?>
   <h2>What we collect</h2>
-  <p>The booking form asks for your name, contact details, the treatment you want, whether the visit is for you or someone you look after, and when you’d like to come. You can add a note. The treatment you choose counts as health information, so we ask for your consent before you send it.</p>
+  <p>The booking form asks for your name, contact details, the treatment you want, whether the visit is for you or someone else, and when you’d like to come. If you’re booking for someone else, it also asks for the patient’s name. You can add a note. The treatment you choose counts as health information, so we ask for your consent before you send it.</p>
   <h2>Why we collect it</h2>
   <p>Only to arrange your visit. We don’t use it for marketing and we don’t sell it. If you’d rather not send it online, you can contact or visit the practice instead.</p>
   <h2>Where it goes</h2>

@@ -7,7 +7,7 @@
 require __DIR__ . '/holidays.php';
 
 const TIMES_OF_DAY = ['morning' => 'Morning', 'afternoon' => 'Afternoon', 'any' => 'Any time'];
-const VISIT_FOR = ['me' => 'Me', 'other' => 'My child or someone I look after'];
+const VISIT_FOR = ['me' => 'Me', 'other' => 'Someone else'];
 const CONTACT_BY = ['call' => 'Phone call', 'whatsapp' => 'WhatsApp', 'email' => 'Email'];
 
 /** One trimmed line of input, with line breaks and control characters removed. */
@@ -21,11 +21,13 @@ function input_line(array $post, string $key, int $max): string
 function read_booking(array $post): array
 {
     $note = is_string($post['note'] ?? null) ? mb_scrub($post['note'], 'UTF-8') : '';
+    $visit_for = input_line($post, 'visit_for', 20);
     return [
         'treatment' => input_line($post, 'treatment', 40),
         'date'      => input_line($post, 'date', 10),
         'time'      => input_line($post, 'time', 20),
-        'visit_for' => input_line($post, 'visit_for', 20),
+        'visit_for' => $visit_for,
+        'patient'   => $visit_for === 'other' ? input_line($post, 'patient', 100) : '',
         'name'      => input_line($post, 'name', 100),
         'phone'     => input_line($post, 'phone', 25),
         'email'     => input_line($post, 'email', 150),
@@ -69,6 +71,9 @@ function booking_errors(array $booking, DateTimeImmutable $today): array
     if (!isset(VISIT_FOR[$booking['visit_for']])) {
         $errors['visit_for'] = 'Tell us who the visit is for.';
     }
+    if ($booking['visit_for'] === 'other' && mb_strlen($booking['patient']) < 2) {
+        $errors['patient'] = 'Enter the patient’s name.';
+    }
     if (mb_strlen($booking['name']) < 2) {
         $errors['name'] = 'Enter your name.';
     }
@@ -97,18 +102,18 @@ function booking_message(array $booking): string
     $lines = [
         'Treatment' => treatments('booked')[$booking['treatment']]['name'],
         'Preferred' => (new DateTimeImmutable($booking['date']))->format('l j F Y') . ', ' . mb_strtolower(TIMES_OF_DAY[$booking['time']]),
-        'Visit for' => $booking['visit_for'] === 'me' ? 'The person below' : 'A child or dependant of the person below',
-        'Name'      => $booking['name'],
+        'Patient'   => $booking['visit_for'] === 'me' ? 'The person who sent this' : $booking['patient'],
+        'Sent by'   => $booking['name'],
         'Phone'     => $booking['phone'],
         'Email'     => $booking['email'] ?: 'Not given',
         'Contact by' => CONTACT_BY[$booking['contact']],
         'Note'      => $booking['note'] ?: 'None',
     ];
-    $text = "New booking request from the website.\nThis is not confirmed until you have contacted the patient.\n\n";
+    $text = "New booking request from the website.\nThis is not confirmed until you have agreed a time with the person who sent it.\n\n";
     foreach ($lines as $label => $line) {
         $text .= "$label: $line\n";
     }
-    return $text . "\nThe patient agreed to the privacy notice on " . date('j F Y \a\t H:i') . ".\n";
+    return $text . "\nThe person who sent this agreed to the privacy notice on " . date('j F Y \a\t H:i') . ".\n";
 }
 
 /** @return array{string, string}|null the to and from addresses, or null if either is missing */

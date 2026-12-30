@@ -2,13 +2,13 @@
 
 A small PHP site for Thuso Dental. There is no build step, framework or database, so it runs on ordinary xneelo web hosting. It needs PHP 8.1 or newer with the mbstring extension.
 
-Patients can request a booking for five longer treatments only: scaling, whitening, dentures, restorations and orthodontics. Booking is optional: patients can walk in for anything, but may wait.
+Patients can request a booking for five longer treatments only: scaling and polishing, teeth whitening, dentures, fillings, crowns and bridges, and braces and orthodontics. Booking is optional: patients can walk in for anything, but may wait.
 
 ## Where things are
 
 | Change this | In this file |
 | --- | --- |
-| Address, phone, hours, team, photos, mailboxes. The orthodontics text in `content/treatments.php` also names a doctor | `content/practice.php` |
+| Address, phone, hours, team, photos, mailboxes. The braces and orthodontics text in `content/treatments.php` also names a doctor | `content/practice.php` |
 | Treatments and which ones can be booked | `content/treatments.php` |
 | Colours and typefaces | `assets/css/theme.css` |
 | Layout | `assets/css/site.css` |
@@ -50,7 +50,7 @@ HPCSA rules forbid canvassing and touting. Leave out testimonials, star ratings,
 
 ## Booking requests
 
-A request is emailed and the website keeps no copy of it. The server does keep a session for the form and, to limit spam, a record of send times under a coded form of the sender’s internet address, cleared after an hour the next time anyone opens the booking page. The practice contacts the patient to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
+A request is emailed and the website keeps no copy of it. The server does keep a session for the form and, to limit spam, a record of send times under a coded form of the sender’s internet address, cleared after an hour the next time anyone opens the booking page. The practice contacts the person who sent it to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
 
 ## Using this for another business
 

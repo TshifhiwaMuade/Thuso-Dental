@@ -18,7 +18,7 @@ return [
     'slogan'   => 'Taking care of your smile',
     'founded'  => 1998,
     'url'      => unconfirmed(null, 'domain name'),
-    'summary'  => 'A family dental practice in Rustenburg for check-ups, toothache, fillings, extractions, scaling, whitening, dentures and orthodontics.',
+    'summary'  => 'A family dental practice in Rustenburg for check-ups, toothache, fillings, extractions, scaling, whitening, dentures and braces.',
     // The practice's story on the About us page, one line per paragraph.
     'story'    => [
         'Thuso Dental Services is a family-run practice that opened in Rustenburg in 1998. We’ve been looking after people’s teeth here ever since, from small children at their first check-up to grandparents who need dentures.',
