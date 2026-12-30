@@ -237,10 +237,10 @@ legend+.label{margin-top:0}
   .site-footer .wrap:first-child{grid-template-columns:1.1fr 1.2fr 1.3fr .9fr}
 }
 /* A sticky header would fill too much of a short or zoomed-in screen. */
-@media(min-height:480px){
+@media(min-height:30em){
   .js .site-header{position:sticky;top:0;z-index:5}
 }
-@media(min-width:900px) and (min-height:480px){
+@media(min-width:900px) and (min-height:30em){
   .site-header{position:sticky;top:0;z-index:5}
 }
 @media(min-width:960px){
