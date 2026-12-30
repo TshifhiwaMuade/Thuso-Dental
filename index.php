@@ -140,13 +140,10 @@ $team = practice('team');
         <summary>How much will it cost?</summary>
         <p>It depends on the treatment. We’ll go over the cost with you before we start.</p>
       </details>
-<?php if (shows(practice('medical_aids'))): ?>
       <details>
-        <summary>Do you take medical aid?</summary>
-        <p><?= field(practice('medical_aids')) ?></p>
-        <p>Check your dental benefits before you come, because plans differ in what they cover.</p>
+        <summary>How can I pay?</summary>
+        <p><?= field(practice('payment')) ?></p>
       </details>
-<?php endif ?>
 <?php if (!practice('open_on_public_holidays')): ?>
       <details>
         <summary>Are you open on public holidays?</summary>

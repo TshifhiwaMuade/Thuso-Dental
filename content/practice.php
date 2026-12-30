@@ -67,8 +67,7 @@ return [
         ],
     ],
 
-    'medical_aids' => unconfirmed(null, 'list of medical aids accepted'),
-    'payment'      => unconfirmed(null, 'ways to pay'),
+    'payment'      => 'You can pay with cash or card.',
     'access'       => 'Parking available. Wheelchair accessible.',
 
     // Where booking requests are sent. The sending address must be on the site's own domain.

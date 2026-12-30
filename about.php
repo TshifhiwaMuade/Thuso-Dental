@@ -41,10 +41,8 @@ require __DIR__ . '/inc/header.php';
     </div>
     <div>
       <h2>Paying</h2>
+      <p><?= field(practice('payment')) ?></p>
       <p>We’ll go over the cost of your treatment with you before we start. If you’re on a medical aid, check your dental benefits first, because plans differ in what they cover.</p>
-<?php foreach (['medical_aids', 'payment'] as $detail): if (shows(practice($detail))): ?>
-      <p><?= field(practice($detail)) ?></p>
-<?php endif; endforeach ?>
     </div>
   </div>
 </div>
