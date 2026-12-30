@@ -50,7 +50,7 @@ HPCSA rules forbid canvassing and touting. Leave out testimonials, star ratings,
 
 ## Booking requests
 
-A request is emailed and the website keeps no copy of it. The server does keep a session for the form and, to limit spam, a record of send times under a coded form of the sender’s internet address, cleared after an hour the next time anyone opens the booking page. The practice contacts the patient to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
+A request is emailed and the website keeps no copy of it. The server does keep a session for the form and, to limit spam, a record of send times under a coded form of the sender’s internet address, cleared after an hour the next time anyone opens the booking page. The practice contacts the person who sent it to agree on the time, so the form never promises a slot. The email names the treatment, which is health information under POPIA, so limit who can open that mailbox.
 
 ## Using this for another business
 
