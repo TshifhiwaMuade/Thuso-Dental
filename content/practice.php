@@ -63,7 +63,7 @@ return [
             'role'            => 'Dentist',
             'qualifications'  => 'BDS (SMU)',
             'practice_number' => '1192930',
-            'bio'             => 'Dr Rotshidzwa Muade is the second generation of his family to look after patients at this practice. He studied dentistry at Sefako Makgatho Health Sciences University, joined in 2023 and has brought new energy to the work. We’re a family taking care of families in Rustenburg, whether yours has been coming for years or this is your first visit.',
+            'bio'             => 'Dr Rotshidzwa Muade is the second generation of his family to look after patients at this practice. He studied dentistry at Sefako Makgatho Health Sciences University, joined in 2023 and has brought new energy to the work. If you or your child needs braces, he’s the one you’ll see. We’re a family taking care of families in Rustenburg, whether yours has been coming for years or this is your first visit.',
         ],
     ],
 

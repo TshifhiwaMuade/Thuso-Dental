@@ -138,7 +138,7 @@ $team = practice('team');
       </details>
       <details>
         <summary>How much will it cost?</summary>
-        <p>It depends on the treatment. Ask us for the cost before we start, and we’ll explain what it covers.</p>
+        <p>It depends on the treatment. We’ll go over the cost with you before we start.</p>
       </details>
 <?php if (shows(practice('medical_aids'))): ?>
       <details>

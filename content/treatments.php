@@ -45,7 +45,7 @@ return [
             'short' => 'Orthodontics',
             'line'  => 'Braces and alignment for children, teenagers and adults.',
             'what'  => 'Braces move teeth slowly into a better position, which can make them easier to clean and improve the way you bite.',
-            'visit' => 'The first appointment is an assessment. We examine the bite, take any records we need and talk through the options, the likely length of treatment and the cost.',
+            'visit' => 'You’ll see Dr Rotshidzwa Muade. The first appointment is an assessment. He examines the bite, takes any records he needs and talks through the options, the likely length of treatment and the cost.',
             'prep'  => 'Have decay treated first. For someone under 18, a parent or guardian needs to come along.',
             'after' => 'Braces need regular adjustment visits, careful brushing and, once they come off, a retainer to hold the result.',
         ],
