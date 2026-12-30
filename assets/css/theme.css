@@ -1,0 +1,22 @@
+/* The look of this practice. Change this file to give the next site its own. */
+@font-face{font-family:"Red Hat Display";src:url(../fonts/red-hat-display.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(../fonts/red-hat-text.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --display:"Red Hat Display",Arial,sans-serif;
+  --body:"Red Hat Text",Arial,sans-serif;
+
+  --navy:#19375a;   /* headings, footer, utility bar */
+  --blue:#1d5c93;   /* links, focus */
+  --red:#b3202f;    /* booking buttons, form errors, emergency notice */
+  --tint:#f2f6fa;
+  --tint-deep:#e3ecf5;
+  --line:#d8e2ec;
+  --field:#7d90a4;  /* form control borders */
+  --text:#2f3f50;
+  --muted:#55677a;
+  --white:#fff;
+
+  --radius:6px;
+}
