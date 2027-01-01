@@ -63,17 +63,16 @@ $team = practice('team');
 <?php endif ?>
     <div>
       <h2>Paying</h2>
-      <p><?= field(practice('medical_aid_note')) ?></p>
       <p><?= field(practice('payment')) ?></p>
       <p>We’ll go over the cost with you before we start.</p>
     </div>
   </div>
 </div>
 
-<?php if ($medical_aids = field(practice('medical_aid_note'))): ?>
+<?php if (practice('medical_aids')): ?>
 <section class="section medical-aids">
   <div class="wrap">
-    <h2><?= rtrim($medical_aids, '.') ?></h2>
+    <h2>We accept all medical aids</h2>
     <p>These are some of the biggest in South Africa. If yours isn’t here, we still accept it.</p>
     <ul class="logos">
 <?php foreach (practice('medical_aids') as $aid): ?>
@@ -164,7 +163,7 @@ $team = practice('team');
       </details>
       <details>
         <summary>How can I pay?</summary>
-        <p><?= field(practice('medical_aid_note')) ?> <?= field(practice('payment')) ?></p>
+        <p><?= field(practice('payment')) ?></p>
       </details>
 <?php if (!practice('open_on_public_holidays')): ?>
       <details>

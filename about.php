@@ -41,7 +41,6 @@ require __DIR__ . '/inc/header.php';
     </div>
     <div>
       <h2>Paying</h2>
-      <p><?= field(practice('medical_aid_note')) ?></p>
       <p><?= field(practice('payment')) ?></p>
       <p>We’ll go over the cost of your treatment with you before we start. If you’re on a medical aid, check your dental benefits first, because plans differ in what they cover.</p>
     </div>
