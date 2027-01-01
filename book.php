@@ -78,7 +78,7 @@ require __DIR__ . '/inc/header.php';
   <div class="wrap">
     <p>Your request is on its way to us. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$_SESSION['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
 <?php if (shows(practice('phone'))): ?>
-    <p>To change it, or if you haven’t heard from us by the day before, call <?= phone_link() ?>.</p>
+    <p>To change it, or if you haven’t heard from us before that day, call <?= phone_link() ?>.</p>
 <?php endif ?>
 <?php $slug = $_SESSION['treatment'] ?? ''; ?>
     <p><a href="treatments.php<?= isset(treatments('booked')[$slug]) ? '#' . e($slug) : '' ?>">How to prepare for your visit</a></p>
@@ -136,7 +136,7 @@ foreach ($errors as $key => $message): ?>
         <label class="label" for="date">Preferred date</label>
         <?= $error('date') ?>
         <input type="date" id="date" name="date" value="<?= e($booking['date']) ?>" min="<?= $today->modify('+1 day')->format('Y-m-d') ?>" max="<?= $today->modify('+6 months')->format('Y-m-d') ?>" required<?= $invalid('date', 'date-help') ?>>
-        <p class="help" id="date-help">Need to be seen today or tomorrow? Call us, or walk in during opening hours.</p>
+        <p class="help" id="date-help">For today or tomorrow, it’s quicker to call us or walk in during opening hours.</p>
         <p class="label" id="time-label">Time of day</p>
         <div role="radiogroup" aria-labelledby="time-label" class="choices"<?= $invalid('time') ?>><?= $error('time') . $options('time', TIMES_OF_DAY) ?></div>
       </fieldset>
