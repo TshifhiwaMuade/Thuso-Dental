@@ -69,10 +69,28 @@ $team = practice('team');
   </div>
 </div>
 
+<?php if (practice('medical_aids')): ?>
+<section class="section medical-aids">
+  <div class="wrap">
+    <h2>Some of the medical aids we accept</h2>
+    <ul class="logos">
+<?php foreach (practice('medical_aids') as $aid): ?>
+<?php if ($aid['logo']): ?>
+      <li><img src="<?= e($aid['logo']) ?>" alt="<?= e($aid['name']) ?>" loading="lazy"></li>
+<?php else: ?>
+      <li><?= e($aid['name']) ?></li>
+<?php endif ?>
+<?php endforeach ?>
+    </ul>
+    <p>Before you come, call us on <?= phone_link() ?> to be sure we accept yours.</p>
+  </div>
+</section>
+<?php endif ?>
+
 <section class="section tint">
   <div class="wrap">
     <h2>Our treatments</h2>
-    <p>Choose a treatment to see what happens at the visit and how to prepare.</p>
+    <p>Choose a treatment to read more about it.</p>
     <div class="columns three">
 <?php foreach (treatments('groups') as $group => $links): ?>
       <div>
@@ -144,7 +162,7 @@ $team = practice('team');
       </details>
       <details>
         <summary>How can I pay?</summary>
-        <p><?= field(practice('payment')) ?></p>
+        <p><?= field(practice('payment')) ?> If it’s a medical aid, call us first to be sure we accept it.</p>
       </details>
 <?php if (!practice('open_on_public_holidays')): ?>
       <details>

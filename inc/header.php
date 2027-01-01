@@ -41,9 +41,6 @@ $skip = (isset($base) ? '/' . ltrim($_SERVER['REQUEST_URI'] ?? '', '/\\') : '') 
 </head>
 <body>
 <a class="skip" href="<?= e($skip) ?>">Skip to content</a>
-<?php if (practice('draft')): ?>
-<p class="draft-note">Draft. Details with a <span class="tbc">dotted outline</span> still need the practice’s confirmation.</p>
-<?php endif ?>
 <div class="utility">
   <div class="wrap">
 <?php if (shows(address())): ?>
