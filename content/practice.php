@@ -48,26 +48,26 @@ return [
     'closed_dates' => [],
 
     'team_photo' => 'assets/images/photos/doctors.jpg',
-    'team_photo_alt' => 'Dr Rotshidzwa Muade and Dr Elphus Muade in the surgery',
+    'team_photo_alt' => 'Dr Rotshidzwa Muade Jnr and Dr Elphus Muade Snr in the surgery',
     // The short version on the home page.
-    'team_intro' => 'Dr Elphus Muade started the practice in 1994, straight after South Africa’s first democratic election. Dr Rotshidzwa Muade joined in 2023, the second generation of the family to look after patients here.',
+    'team_intro' => 'Dr Elphus Muade Snr started the practice in 1994, straight after South Africa’s first democratic election. Dr Rotshidzwa Muade Jnr joined in 2023, the second generation of the family to look after patients here.',
     'team' => [
         [
             // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.
-            'name'            => 'Dr Elphus Muade',
+            'name'            => 'Dr Elphus Muade Snr',
             'photo'           => 'assets/images/photos/elphus-muade.jpg',
             'role'            => 'Founder',
             'qualifications'  => 'BDT (MEDUNSA), MPhil (Stell), MSc Med (Wits), PhD (UKZN)',
             'practice_number' => '9500022',
-            'bio'             => 'Dr Elphus Muade worked in government hospitals before going into private practice. Under apartheid, laws that favoured a chosen few did not allow him to practise in town. Straight after South Africa’s first democratic election, in 1994, he started his own practice. He has been in private practice for more than 30 years and still treats patients here. Over the years he has watched his young patients grow up. Some of them are parents now, and they bring their own children to him.',
+            'bio'             => 'Dr Elphus Muade Snr worked in government hospitals before going into private practice. Under apartheid, laws that favoured a chosen few did not allow him to practise in town. Straight after South Africa’s first democratic election, in 1994, he started his own practice. He has been in private practice for more than 30 years and still treats patients here. Over the years he has watched his young patients grow up. Some of them are parents now, and they bring their own children to him.',
         ],
         [
-            'name'            => 'Dr Rotshidzwa Muade',
+            'name'            => 'Dr Rotshidzwa Muade Jnr',
             'photo'           => 'assets/images/photos/rotshidzwa-muade.jpg',
             'role'            => 'Dentist',
             'qualifications'  => 'BDS (SMU)',
             'practice_number' => '1192930',
-            'bio'             => 'Dr Rotshidzwa Muade is the second generation of his family to look after patients at this practice. He studied dentistry at Sefako Makgatho Health Sciences University, joined in 2023 and has brought new energy to the work. If you or your child needs braces, he’s the one you’ll see. We’re a family taking care of families in Rustenburg, whether yours has been coming for years or this is your first visit.',
+            'bio'             => 'Dr Rotshidzwa Muade Jnr is the second generation of his family to look after patients at this practice. He studied dentistry at Sefako Makgatho Health Sciences University, joined in 2023 and has brought new energy to the work. If you or your child needs braces, he’s the one you’ll see. We’re a family taking care of families in Rustenburg, whether yours has been coming for years or this is your first visit.',
         ],
     ],
 
