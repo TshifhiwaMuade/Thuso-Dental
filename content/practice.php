@@ -48,18 +48,18 @@ return [
     'closed_dates' => [],
 
     'team_photo' => 'assets/images/photos/doctors.jpg',
-    'team_photo_alt' => 'Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery',
+    'team_photo_alt' => 'Dr Rotshidzwa Muade and Dr Elphus Muade in the surgery',
     // The short version on the home page.
-    'team_intro' => 'Dr Ndivhoniswani Elphus Muade started the practice in 1994, straight after South Africa’s first democratic election. Dr Rotshidzwa Muade joined in 2023, the second generation of the family to look after patients here.',
+    'team_intro' => 'Dr Elphus Muade started the practice in 1994, straight after South Africa’s first democratic election. Dr Rotshidzwa Muade joined in 2023, the second generation of the family to look after patients here.',
     'team' => [
         [
             // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.
-            'name'            => 'Dr Ndivhoniswani Elphus Muade',
+            'name'            => 'Dr Elphus Muade',
             'photo'           => 'assets/images/photos/ndivhoniswani-muade.jpg',
             'role'            => 'Founder',
             'qualifications'  => 'BDT (MEDUNSA), MPhil (Stell), MSc Med (Wits), PhD (UKZN)',
             'practice_number' => '9500022',
-            'bio'             => 'Dr Ndivhoniswani Elphus Muade worked in government hospitals before going into private practice. Under apartheid, laws that favoured a chosen few did not allow him to practise in town. Straight after South Africa’s first democratic election, in 1994, he started his own practice. He has been in private practice for more than 30 years and still treats patients here. Over the years he has watched his young patients grow up. Some of them are parents now, and they bring their own children to him.',
+            'bio'             => 'Dr Elphus Muade worked in government hospitals before going into private practice. Under apartheid, laws that favoured a chosen few did not allow him to practise in town. Straight after South Africa’s first democratic election, in 1994, he started his own practice. He has been in private practice for more than 30 years and still treats patients here. Over the years he has watched his young patients grow up. Some of them are parents now, and they bring their own children to him.',
         ],
         [
             'name'            => 'Dr Rotshidzwa Muade',
