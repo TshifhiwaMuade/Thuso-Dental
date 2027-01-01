@@ -36,7 +36,6 @@ p+.actions{margin-top:1.75rem}
 /* Draft markers */
 .tbc{padding:0 .2em;background:var(--white);color:var(--navy);outline:1.5px dotted var(--red);outline-offset:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .tbc-block{outline:2px dotted var(--red);outline-offset:4px}
-.draft-note{max-width:none;padding:.4rem 20px;background:var(--tint);font-size:.875rem;text-align:center}
 
 /* Header */
 .utility{background:var(--navy);color:var(--white);font-size:.9375rem;line-height:1.4}

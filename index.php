@@ -90,7 +90,7 @@ $team = practice('team');
 <section class="section tint">
   <div class="wrap">
     <h2>Our treatments</h2>
-    <p>Choose a treatment to see what happens at the visit and how to prepare.</p>
+    <p>Choose a treatment to read more about it.</p>
     <div class="columns three">
 <?php foreach (treatments('groups') as $group => $links): ?>
       <div>
