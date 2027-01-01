@@ -44,6 +44,8 @@ foreach (['index', 'about', 'treatments', 'contact', 'book', 'privacy'] as $page
     $lines = [];
     // A page opened from disk can't preload fonts, so leave that to the stylesheet.
     $html = preg_replace('/<link rel="preload"[^>]*>\n?/', '', $html);
+    // The version on CSS and JS addresses is for the server.
+    $html = preg_replace('/(="assets\/[^"?]+)\?v=\d+/', '$1', $html);
     $html = preg_replace('/href="book\.php\?for=([a-z-]+)"/', 'href="book.html#$1"', $html);
     $html = preg_replace('/(href|action)="([a-z]+)\.php/', '$1="$2.html', $html);
     if (@file_put_contents("$out/$page.html", str_replace('</body>', "$script\n</body>", $html)) === false) {

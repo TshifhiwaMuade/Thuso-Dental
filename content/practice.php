@@ -8,6 +8,12 @@
  * While 'draft' is true, unconfirmed values show with a dotted outline.
  * Once 'draft' is false they are left off the site completely, so nothing
  * unchecked can go live. To confirm a value, replace unconfirmed(...) with it.
+ *
+ * Only these can be wrapped: street, town, province, postcode, phone, whatsapp, email, facebook,
+ * url, hours (the whole block), access, payment, booking_to, booking_from, reply_time,
+ * information_officer, booking_kept, and a team member’s name, role, bio, qualifications and
+ * practice_number. Wrapping anything else breaks the site.
+ * Write apostrophes inside values as ’ (a straight one breaks the file).
  */
 return [
     'draft' => true,
@@ -17,15 +23,16 @@ return [
     // The home page headline: the slogan, then "since" and the year the practice started.
     'slogan'   => 'Taking care of your smile',
     'founded'  => 1994,
-    'url'      => unconfirmed(null, 'domain name'),
+    'url'      => unconfirmed(null, 'domain name'),       // full address, e.g. https://www.example.co.za
     'summary'  => 'A family dental practice in Rustenburg for check-ups, toothache, fillings, extractions, scaling, whitening, dentures and braces.',
     // The practice's story on the About us page, one line per paragraph.
     'story'    => [
         'Thuso Dental Services is a family-run practice in Rustenburg, started in 1994. We’ve been looking after people’s teeth ever since, from small children at their first check-up to grandparents who need dentures.',
         'If something hurts, come in. You never need a booking to see us. We’ll find out what’s causing the problem, talk you through how it can be treated, and go over the cost with you before we start.',
-        'Some treatments take longer, such as scaling, whitening, dentures, crowns and braces. You can walk in for those too, but you may have to wait. If you’d rather not, book a time before you come.',
+        'Some treatments take longer: scaling, whitening, dentures, fillings, crowns, bridges and braces. You can walk in for those too, but you may have to wait. If you’d rather not wait, book a time before you come.',
     ],
     'town'     => 'Rustenburg',
+    'province' => 'North West',
     'street'   => '28 Fatima Bhayat Street',
     'postcode' => '0300',
     'phone'    => '079 242 7343',
@@ -92,6 +99,8 @@ return [
     'booking_to'   => unconfirmed(null, 'mailbox for booking requests'),
     'booking_from' => unconfirmed(null, 'sending address'),
     'reply_time'   => unconfirmed('one working day', 'reply time'),
+    // For the privacy notice, e.g. 'six months'.
+    'booking_kept' => unconfirmed(null, 'how long booking emails are kept'),
 
     // Named in the privacy notice, as POPIA requires.
     'information_officer' => unconfirmed(null, 'information officer'),

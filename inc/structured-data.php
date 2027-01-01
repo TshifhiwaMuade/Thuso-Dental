@@ -22,13 +22,14 @@ function structured_data(): string
         'url' => $confirmed('url'),
         'telephone' => $phone ? '+' . international($phone) : null,
         'email' => $confirmed('email'),
-        'address' => $address ? [
+        'address' => $address ? array_filter([
             '@type' => 'PostalAddress',
             'streetAddress' => practice('street'),
             'addressLocality' => practice('town'),
+            'addressRegion' => $confirmed('province'),
             'postalCode' => practice('postcode'),
             'addressCountry' => 'ZA',
-        ] : null,
+        ]) : null,
         'openingHoursSpecification' => $hours ?: null,
         'sameAs' => $confirmed('facebook'),
     ]), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR);

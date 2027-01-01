@@ -28,9 +28,10 @@ function treatments(string $kind): array
     return $treatments[$kind];
 }
 
-// Visitors to the live site shouldn't see PHP's messages; they still reach the error log.
-if (!practice('draft')) {
-    ini_set('display_errors', '0');
+// Visitors to the live site shouldn't see PHP's messages, even for a typo in content/; they still reach the error log.
+$display_errors = ini_set('display_errors', '0');
+if (practice('draft')) {
+    ini_set('display_errors', (string) $display_errors);
 }
 
 function e(string $text): string
@@ -65,6 +66,12 @@ function field(mixed $field): string
     return $field->value === null
         ? '<span class="tbc">' . e($field->what) . ' to come</span>'
         : '<span class="tbc" title="Please confirm: ' . e($field->what) . '">' . e((string) $field->value) . '</span>';
+}
+
+/** An asset's address with its file time, so browsers fetch a changed file at once. */
+function asset(string $path): string
+{
+    return $path . '?v=' . filemtime(__DIR__ . '/../' . $path);
 }
 
 /** "street, town, postcode", unconfirmed while any part of it is. */
@@ -158,8 +165,8 @@ function hours_table(): string
 /** When to skip us and go to a hospital. */
 function emergency_notice(): string
 {
-    return '<p class="emergency"><strong>Go to a hospital, not to us,</strong> if swelling makes it hard to breathe or swallow, '
-        . 'or if bleeding won’t stop. Call 112 from a cellphone or 10177 for an ambulance.</p>';
+    return '<p class="emergency"><strong>Go to a hospital, not to us,</strong> if swelling makes it hard to breathe, swallow, speak or open your mouth, '
+        . 'if it’s near your eye, or if bleeding won’t stop. Call <a href="tel:112">112</a> from a cellphone or <a href="tel:10177">10177</a> for an ambulance.</p>';
 }
 
 require __DIR__ . '/structured-data.php';

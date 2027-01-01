@@ -135,6 +135,7 @@ function send_booking(array $booking): bool
     // The treatment stays out of the subject line, where it could show on a locked screen.
     $headers = [
         'From' => mb_encode_mimeheader(practice('name') . ' website', 'UTF-8') . " <$from>",
+        'MIME-Version' => '1.0',
         'Content-Type' => 'text/plain; charset=UTF-8',
         'Content-Transfer-Encoding' => 'base64',
     ];

@@ -63,7 +63,9 @@ $team = practice('team');
 <?php endif ?>
     <div>
       <h2>Paying</h2>
+<?php if (shows(practice('payment'))): ?>
       <p><?= field(practice('payment')) ?></p>
+<?php endif ?>
       <p>We’ll go over the cost with you before we start.</p>
     </div>
   </div>
@@ -82,7 +84,9 @@ $team = practice('team');
 <?php endif ?>
 <?php endforeach ?>
     </ul>
+<?php if (shows(practice('phone'))): ?>
     <p>Before you come, call us on <?= phone_link() ?> to be sure we accept yours.</p>
+<?php endif ?>
   </div>
 </section>
 <?php endif ?>
@@ -128,7 +132,7 @@ $team = practice('team');
     <div class="columns">
       <div>
         <h3>No, you can walk in</h3>
-        <p>Come in during opening hours for anything, from toothache to a scaling or a first visit about braces. If we’re busy, you may have to wait.</p>
+        <p>Come in during opening hours for anything, from toothache to scaling. For a first visit about braces, call first to check that the dentist who does them is in. If we’re busy, you may have to wait.</p>
       </div>
       <div>
         <h3>Book to save waiting</h3>
@@ -162,7 +166,13 @@ $team = practice('team');
       </details>
       <details>
         <summary>How can I pay?</summary>
-        <p><?= field(practice('payment')) ?> If it’s a medical aid, call us first to be sure we accept it.</p>
+        <p><?= shows(practice('payment')) ? field(practice('payment')) . ' ' : '' ?>If you’re using a medical aid, call us first to be sure we accept it.</p>
+      </details>
+      <details>
+        <summary>What if I need help when you’re closed?</summary>
+        <p>If pain, swelling, a fever or a knocked-out tooth can’t wait until we open, go to a hospital.</p>
+        <?= emergency_notice() ?>
+
       </details>
 <?php if (!practice('open_on_public_holidays')): ?>
       <details>

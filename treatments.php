@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
-$title = 'Treatments at ' . practice('name');
+$town = value(practice('town'));
+$title = 'Dental treatments' . ($town ? " in $town" : '') . ' | ' . practice('name');
 $description = 'What happens at a scaling, whitening, denture, filling, crown, bridge or braces visit and how to prepare.';
 require __DIR__ . '/inc/header.php';
 ?>

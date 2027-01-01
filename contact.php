@@ -1,21 +1,30 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
-$title = 'Contact ' . practice('name');
-$description = 'The address, phone number and opening hours of ' . practice('name') . '.';
+$town = value(practice('town'));
+$title = 'Contact ' . practice('name') . ($town ? ", $town" : '');
+// value() keeps anything unconfirmed out of the live site's description.
+$address = value(address());
+$phone = value(practice('phone'));
+$whatsapp = value(practice('whatsapp'));
+$offers = array_keys(array_filter(['opening hours' => value(practice('hours')), 'directions' => $address, 'WhatsApp' => $whatsapp]));
+$last = array_pop($offers);
+$description = implode(' ', array_filter([
+    $address ? "$address." : '',
+    $phone ? "Call $phone." : '',
+    $last ? ucfirst(($offers ? implode(', ', $offers) . ' and ' : '') . "$last.") : '',
+])) ?: 'How to contact ' . practice('name') . '.';
 require __DIR__ . '/inc/header.php';
 ?>
 <div class="page-head">
   <div class="wrap">
     <h1>Contact us</h1>
-    <p>Call, email or come in during opening hours.</p>
+    <p>Call,<?= shows(practice('whatsapp')) ? ' WhatsApp,' : '' ?> email or come in during opening hours.</p>
   </div>
 </div>
 
 <div class="section">
   <div class="wrap">
 <?php
-$phone = value(practice('phone'));
-$whatsapp = value(practice('whatsapp'));
 $directions = map_link('button outline');
 ?>
 <?php if ($phone || $whatsapp || $directions): ?>
