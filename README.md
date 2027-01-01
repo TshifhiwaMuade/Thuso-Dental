@@ -34,7 +34,7 @@ Public holidays are handled by `open_on_public_holidays`. Add any other closed d
 2. Write apostrophes as `’`. A straight one can break the whole site.
 3. Run `php tools/check.php` before you upload.
 4. Upload only the files you changed, not `.htaccess`: the one on the server may have lines turned on that yours doesn’t.
-5. Open the site. If it is blank, put the old file back, then read the error log in the xneelo control panel ([how](https://xneelo.co.za/help-centre/control-panel/how-to-view-your-error-logs-in-the-xneelo-control-panel/)).
+5. Open every page. If one is blank or stops partway, put the old file back, then read the error log in the xneelo control panel ([how](https://xneelo.co.za/help-centre/control-panel/how-to-view-your-error-logs-in-the-xneelo-control-panel/)).
 
 A new treatment that can be booked also needs a drawing at `assets/images/treatments/<slug>.svg` and an entry in `groups` in `content/treatments.php`.
 

@@ -4,7 +4,7 @@
 try {
     require __DIR__ . '/../inc/bootstrap.php';
     treatments('booked');
-} catch (ParseError $error) {
+} catch (Throwable $error) {
     echo "PHP can’t read {$error->getFile()}, line {$error->getLine()}: {$error->getMessage()}\n";
     exit(1);
 }
@@ -59,8 +59,10 @@ foreach (['email', 'booking_to', 'booking_from'] as $key) {
         $wrong[] = "$key: not an email address";
     }
 }
-if (!is_bool(practice('draft'))) {
-    $wrong[] = 'draft: write true or false, without quotes';
+foreach (['draft', 'open_on_public_holidays'] as $key) {
+    if (!is_bool(practice($key))) {
+        $wrong[] = "$key: write true or false, without quotes";
+    }
 }
 $wrappable = '/^(street|town|province|postcode|phone|whatsapp|email|facebook|url|hours|access|payment|booking_to|booking_from|reply_time'
     . '|information_officer|booking_kept|team\.\d+\.(name|role|bio|qualifications|practice_number)):/';
