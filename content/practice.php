@@ -16,12 +16,12 @@ return [
     'tagline'  => 'Smile with pride and talk with confidence.',
     // The home page headline: the slogan, then "since" and the year the practice started.
     'slogan'   => 'Taking care of your smile',
-    'founded'  => 1998,
+    'founded'  => 1994,
     'url'      => unconfirmed(null, 'domain name'),
     'summary'  => 'A family dental practice in Rustenburg for check-ups, toothache, fillings, extractions, scaling, whitening, dentures and braces.',
     // The practice's story on the About us page, one line per paragraph.
     'story'    => [
-        'Thuso Dental Services is a family-run practice that opened in Rustenburg in 1998. We’ve been looking after people’s teeth here ever since, from small children at their first check-up to grandparents who need dentures.',
+        'Thuso Dental Services is a family-run practice in Rustenburg, started in 1994. We’ve been looking after people’s teeth ever since, from small children at their first check-up to grandparents who need dentures.',
         'If something hurts, come in. You never need a booking to see us. We’ll find out what’s causing the problem, talk you through how it can be treated, and go over the cost with you before we start.',
         'Some treatments take longer, such as scaling, whitening, dentures, crowns and braces. You can walk in for those too, but you may have to wait. If you’d rather not, book a time before you come.',
     ],
@@ -50,7 +50,7 @@ return [
     'team_photo' => 'assets/images/photos/doctors.jpg',
     'team_photo_alt' => 'Dr Rotshidzwa Muade and Dr Ndivhoniswani Elphus Muade in the surgery',
     // The short version on the home page.
-    'team_intro' => 'Dr Ndivhoniswani Elphus Muade started the practice in 1998. Dr Rotshidzwa Muade joined in 2023, the second generation of the family to look after patients here.',
+    'team_intro' => 'Dr Ndivhoniswani Elphus Muade started the practice in 1994, straight after South Africa’s first democratic election. Dr Rotshidzwa Muade joined in 2023, the second generation of the family to look after patients here.',
     'team' => [
         [
             // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.
@@ -59,7 +59,7 @@ return [
             'role'            => 'Founder',
             'qualifications'  => 'BDT (MEDUNSA), MPhil (Stell), MSc Med (Wits), PhD (UKZN)',
             'practice_number' => '9500022',
-            'bio'             => 'Dr Ndivhoniswani Elphus Muade opened the practice in 1998 and still treats patients here. Over the years he has watched his young patients grow up. Some of them are parents now, and they bring their own children to him.',
+            'bio'             => 'Dr Ndivhoniswani Elphus Muade worked in government hospitals before going into private practice. Under apartheid, laws that favoured a chosen few did not allow him to practise in town. Straight after South Africa’s first democratic election, in 1994, he started his own practice. He has been in private practice for more than 30 years and still treats patients here. Over the years he has watched his young patients grow up. Some of them are parents now, and they bring their own children to him.',
         ],
         [
             'name'            => 'Dr Rotshidzwa Muade',
