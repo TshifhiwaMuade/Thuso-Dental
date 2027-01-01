@@ -162,7 +162,7 @@ $team = practice('team');
       </details>
       <details>
         <summary>How can I pay?</summary>
-        <p><?= field(practice('payment')) ?></p>
+        <p><?= field(practice('payment')) ?> If it’s a medical aid, call us first to be sure we accept it.</p>
       </details>
 <?php if (!practice('open_on_public_holidays')): ?>
       <details>
