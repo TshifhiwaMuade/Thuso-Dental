@@ -3,10 +3,10 @@
  * Writes a click-through copy of the site as plain HTML, to show a client
  * before there is any hosting. The booking form in it sends nothing.
  *
- *   php tools/build-preview.php /path/to/output
+ *   php tools/build-preview.php preview
  */
 if (!isset($argv[1])) {
-    fwrite(STDERR, "Usage: php tools/build-preview.php <output folder>\n");
+    fwrite(STDERR, "Usage: php tools/build-preview.php preview\n");
     exit(1);
 }
 $out = $argv[1];

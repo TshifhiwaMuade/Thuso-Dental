@@ -1,6 +1,13 @@
 <?php
 /** Lists what the practice still has to confirm:  php tools/check.php */
-require __DIR__ . '/../inc/bootstrap.php';
+// The site hides PHP’s messages, so a typo in content/ has to be shown from here.
+try {
+    require __DIR__ . '/../inc/bootstrap.php';
+    treatments('booked');
+} catch (ParseError $error) {
+    echo "PHP can’t read {$error->getFile()}, line {$error->getLine()}: {$error->getMessage()}\n";
+    exit(1);
+}
 
 $open = [];
 $walk = function (array $fields, string $path) use (&$walk, &$open): void {
@@ -30,10 +37,26 @@ foreach (['phone', 'whatsapp'] as $key) {
     }
 }
 $dates = practice('closed_dates');
+if (!is_array($dates) || !array_is_list($dates)) {
+    $wrong[] = 'closed_dates: write a list, like [\'2027-01-01\'], or [] for none';
+}
 foreach (is_array($dates) ? $dates : [$dates] as $date) {
     $parsed = is_string($date) ? DateTimeImmutable::createFromFormat('!Y-m-d', $date) : false;
     if (!$parsed || $parsed->format('Y-m-d') !== $date) {
         $wrong[] = 'closed_dates: ' . var_export($date, true) . " is not a date written as 'YYYY-MM-DD'";
+    }
+}
+$time = fn (mixed $t): bool => is_string($t) && preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D', $t);
+$day = fn (mixed $d): bool => $d === null
+    || (is_array($d) && array_keys($d) === [0, 1] && $time($d[0]) && $time($d[1]) && $d[0] < $d[1]);
+$hours = $raw(practice('hours'));
+if ($hours !== null && !(is_array($hours) && array_keys($hours) === range(1, 7) && count(array_filter($hours, $day)) === 7)) {
+    $wrong[] = 'hours: give days 1 to 7 in order, each null or an opening and a later closing time, like [\'08:00\', \'17:00\']';
+}
+foreach (['email', 'booking_to', 'booking_from'] as $key) {
+    $value = $raw(practice($key));
+    if ($value !== null && !filter_var($value, FILTER_VALIDATE_EMAIL)) {
+        $wrong[] = "$key: not an email address";
     }
 }
 if (!is_bool(practice('draft'))) {

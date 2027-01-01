@@ -44,7 +44,7 @@ A new treatment that can be booked also needs a drawing at `assets/images/treatm
 php -S localhost:8000
 ```
 
-`php tools/build-preview.php preview-folder` writes a plain HTML copy to show someone. Its booking form sends nothing.
+`php tools/build-preview.php preview` writes a plain HTML copy to show someone. Its booking form sends nothing.
 
 ## Going live on xneelo
 
