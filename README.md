@@ -24,24 +24,46 @@ Details nobody has checked are wrapped in `unconfirmed(...)`. In draft mode they
 
 `php tools/check.php` lists what is still open.
 
+## Closed days
+
+Public holidays are handled by `open_on_public_holidays`. Add any other closed day, such as an election day, to `closed_dates` as `'YYYY-MM-DD'`, and the form will refuse it.
+
+## Updating the site
+
+1. Edit a copy of the file and keep the working one.
+2. Write apostrophes as `’`. A straight one can break the whole site.
+3. Run `php tools/check.php` before you upload.
+4. Upload only the files you changed, not `.htaccess`: the one on the server may have lines turned on that yours doesn’t.
+5. Open every page. If one is blank or stops partway, put the old file back, then read the error log in the xneelo control panel ([how](https://xneelo.co.za/help-centre/control-panel/how-to-view-your-error-logs-in-the-xneelo-control-panel/)).
+
+A new treatment that can be booked also needs a drawing at `assets/images/treatments/<slug>.svg` and an entry in `groups` in `content/treatments.php`.
+
 ## Look at it locally
 
 ```bash
 php -S localhost:8000
 ```
 
-`php tools/build-preview.php preview-folder` writes a plain HTML copy to show someone. Its booking form sends nothing.
+`php tools/build-preview.php preview` writes a plain HTML copy to show someone. Its booking form sends nothing.
 
 ## Going live on xneelo
 
 1. Register the domain and hosting, and choose PHP 8.3 or newer in the control panel.
-2. Create two mailboxes on the domain, one to receive bookings and one to send from.
-3. Fill in `content/practice.php`, including `booking_to`, `booking_from` and `url`, then set `draft` to `false`.
-4. Have the practice read the treatment text and the privacy notice.
-5. Upload everything except `.git`, `tools` and `README.md` to the site's public folder. Include the `.htaccess` files, which file managers often hide.
-6. Once the SSL certificate works, turn on the HTTPS lines in `.htaccess`.
-7. Send a test booking and check that it arrives, including in the spam folder. If it doesn't, ask xneelo support about sending mail from PHP. Also check that an `http://` address redirects to `https://`.
-8. Add a `sitemap.xml` with the site's page addresses and submit it in Google Search Console.
+2. Get the SSL certificate first ([how](https://xneelo.co.za/help-centre/website/activate-ssl/)).
+3. Create two mailboxes on the domain, one to receive bookings and one to send from. Forward the sending one (`booking_from`) to a mailbox staff read, because bounced bookings come back to it.
+4. Fill in `content/practice.php`, including `booking_to`, `booking_from` and `url` (with `https://`). Clear everything `php tools/check.php` lists, then set `draft` to `false`. Anything left unconfirmed disappears from the live site.
+5. Have the practice read the treatment text and the privacy notice.
+6. Check these with the practice: that its information officer is registered with the Information Regulator, and that it has a PAIA manual, linked in the footer (`inc/footer.php`).
+7. Upload to `public_html`. Include the `.htaccess` files, which file managers often hide. Don’t upload `.git`, `.gitignore`, `preview`, `tools` or `README.md`.
+8. Turn on the HTTPS lines in `.htaccess`. Then send one of `www` and no `www` to the other, whichever `url` uses, by adding this under them (here to `www`, with your domain):
+
+   ```
+   RewriteCond %{HTTP_HOST} ^example\.co\.za$ [NC]
+   RewriteRule ^ https://www.example.co.za%{REQUEST_URI} [R=301,L]
+   ```
+
+9. Send a test booking and check that it arrives, including in the spam folder. If it doesn't, ask xneelo support about sending mail from PHP. Also check that an `http://` address redirects to `https://`.
+10. Add a `sitemap.xml` with the site's page addresses and submit it in Google Search Console.
 
 If every page gives a 500 error, remove the `Options -Indexes` line from `.htaccess`.
 

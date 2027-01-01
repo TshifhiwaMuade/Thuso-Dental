@@ -35,9 +35,9 @@ $skip = (isset($base) ? '/' . ltrim($_SERVER['REQUEST_URI'] ?? '', '/\\') : '') 
 <link rel="icon" href="assets/images/icon.png" type="image/png">
 <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/theme.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/menu.js"></script>
+<link rel="stylesheet" href="<?= asset('assets/css/theme.css') ?>">
+<link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
+<script src="<?= asset('assets/js/menu.js') ?>"></script>
 </head>
 <body>
 <a class="skip" href="<?= e($skip) ?>">Skip to content</a>
@@ -55,6 +55,9 @@ foreach (hours_by_range() as $days => $times) {
     if ($times !== 'Closed') {
         $open[] = e(preg_replace('/\b(\w{3})\w*day\b/', '$1', $days) . " $times");
     }
+}
+if ($open && !practice('open_on_public_holidays')) {
+    $open[] = 'Closed on public holidays';
 }
 ?>
         <?= $open ? '<span>' . implode('</span> <span>', $open) . '</span>' : '' ?>

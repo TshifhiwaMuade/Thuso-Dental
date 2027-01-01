@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
-$title = 'About ' . practice('name');
+$town = value(practice('town'));
+$title = 'About ' . practice('name') . ($town ? ", $town" : '');
 $description = 'The story of ' . practice('name') . ', the doctors, what to bring to your visit and how paying works.';
 require __DIR__ . '/inc/header.php';
 ?>
@@ -41,7 +42,9 @@ require __DIR__ . '/inc/header.php';
     </div>
     <div>
       <h2>Paying</h2>
+<?php if (shows(practice('payment'))): ?>
       <p><?= field(practice('payment')) ?></p>
+<?php endif ?>
       <p>We’ll go over the cost of your treatment with you before we start. If you’re on a medical aid, call us before you come to be sure we accept it, and check what your plan covers.</p>
     </div>
   </div>

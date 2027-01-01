@@ -15,7 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
       button.focus();
     }
   });
-  nav.addEventListener('click', event => {
+  // An open menu is tall enough to hide whatever is focused below it.
+  const header = document.querySelector('.site-header');
+  document.addEventListener('keyup', event => {
+    if (event.key === 'Tab' && !header.contains(document.activeElement)) set(false);
+  });
+  document.addEventListener('click', event => {
     if (event.target.closest('a')) set(false);
   });
 });

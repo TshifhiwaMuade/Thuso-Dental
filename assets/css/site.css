@@ -3,7 +3,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:max(120px,8rem)}
 body{margin:0;background:var(--white);color:var(--text);font:1.0625rem/1.65 var(--body)}
 h1,h2,h3,legend{margin:0 0 .6em;color:var(--navy);font-family:var(--display);font-weight:700;text-wrap:balance}
 h1,h2,h3,figcaption{overflow-wrap:break-word}
-h1{font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.12;letter-spacing:-.015em}
+h1{font-size:clamp(min(2.25rem,13vw),4vw,3.25rem);line-height:1.12;letter-spacing:-.015em}
 h2{font-size:clamp(1.65rem,2.6vw,2.2rem);line-height:1.2}
 h3{font-size:1.2rem;line-height:1.35}
 p,ul,ol,dl,dd,figure{margin:0}
@@ -42,7 +42,7 @@ p+.actions{margin-top:1.75rem}
 .utility .wrap,.utility-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1.5rem}
 .utility .wrap{padding-block:.55rem}
 .utility p{max-width:none;margin:0}
-.utility-contact{flex:1;justify-content:flex-end}
+.utility-contact{flex:1;justify-content:flex-end;column-gap:1rem}
 .utility-address{display:none}
 .utility-hours span{display:block}
 .utility a{color:var(--white);font-weight:600}
@@ -86,19 +86,22 @@ p+.actions{margin-top:1.75rem}
 .logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:.75rem;max-width:none;margin-block:2rem 1.25rem;padding:0;list-style:none}
 .logos li{display:flex;align-items:center;justify-content:center;min-height:88px;margin:0;padding:1rem .75rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);color:var(--navy);font-size:.9375rem;font-weight:600;line-height:1.35;text-align:center;overflow-wrap:anywhere}
 .logos img{width:100%;height:48px;object-fit:contain;border-radius:0}
+/* Dark logos would vanish on a dark contrast theme. */
+@media(forced-colors:active){.logos li{forced-color-adjust:none;background:var(--white)}}
 
 /* Lists with lines */
 .rows>div{display:flex;flex-wrap:wrap;gap:0 1rem;padding-block:.75rem;border-bottom:1px solid var(--line)}
 .rows>div:first-child{border-top:1px solid var(--line)}
 .rows dt{flex:0 0 min(7.5rem,55%);color:var(--navy);font-weight:600}
-.rows dd{flex:1 1 8em;overflow-wrap:anywhere}
+.rows dd{flex:1 1 12em;overflow-wrap:anywhere}
 .rows.stacked>div>*{flex-basis:100%}
 .link-rows{padding:0;list-style:none;border-top:1px solid var(--line)}
 .link-rows li{margin:0;border-bottom:1px solid var(--line)}
 .link-rows a{display:flex;align-items:center;min-height:48px;padding-block:.5rem;text-decoration:none}
 .link-rows a:hover{text-decoration:underline}
 .hours div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;padding-block:.15rem}
-.hours dd{font-variant-numeric:tabular-nums}
+.hours dd{margin-left:auto;font-variant-numeric:tabular-nums}
+.facts a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Columns */
 .columns{display:grid;gap:2.5rem}
@@ -110,7 +113,8 @@ p+ol{margin-top:1rem}
 .questions{border-top:1px solid var(--line)}
 .questions details{border-bottom:1px solid var(--line)}
 .questions summary{padding:1rem 0;color:var(--navy);font-weight:600;cursor:pointer}
-.questions p:last-child{padding-bottom:1.25rem}
+.questions p:last-child:not(.emergency){padding-bottom:1.25rem}
+.questions .emergency{margin:1rem 0 1.25rem}
 
 .contact-details{display:grid;gap:2.5rem;align-items:start}
 .box{padding:1.5rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
@@ -152,6 +156,7 @@ p+ol{margin-top:1rem}
 
 .prose h2{margin:2rem 0 .5rem;font-size:1.35rem}
 .prose>h2:first-child{margin-top:0}
+.prose a{overflow-wrap:anywhere}
 
 /* Booking form */
 .booking-layout{display:grid;grid-template-columns:minmax(0,720px);align-content:start;align-items:start;gap:2.5rem}
@@ -196,6 +201,9 @@ legend+.label{margin-top:0}
 .footer-name{font:700 1.25rem/1.3 var(--display)}
 .copyright{margin-top:2.5rem}
 
+@media(min-width:600px) and (max-width:799px){
+  .portraits{justify-content:center}
+}
 @media(min-width:600px){
   .team li{grid-template-columns:200px minmax(0,1fr)}
   .contact-actions{flex-direction:row}
@@ -209,8 +217,7 @@ legend+.label{margin-top:0}
 }
 @media(min-width:700px){
   .wrap{padding-inline:32px}
-  .utility-hours span{display:inline}
-  .utility-hours span+span::before{content:"and "}
+  .utility-hours{display:flex;flex-wrap:wrap;column-gap:1rem}
   .columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
   .columns.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
 }
@@ -227,7 +234,6 @@ legend+.label{margin-top:0}
   .walkin{grid-template-columns:repeat(3,minmax(0,1fr))}
   .treatment-text{padding:2.5rem min(2.5rem,40px)}
   .story{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem;align-items:center}
-  .utility-address{display:block}
   .facts{display:flex}
   .facts>div{flex:1;padding:1.5rem}
   .facts>div:first-child{flex:1.3}
@@ -248,9 +254,15 @@ legend+.label{margin-top:0}
 /* A sticky header would fill too much of a short or zoomed-in screen. */
 @media(min-height:30em){
   .js .site-header{position:sticky;top:0;z-index:5}
+  /* Keeps a field's label clear of the header when an error link jumps to it. */
+  .booking input,.booking textarea{scroll-margin-top:8rem}
 }
 @media(min-width:900px) and (min-height:30em){
   .site-header{position:sticky;top:0;z-index:5}
+}
+/* Narrower than this, the address would push the phone number onto its own line. */
+@media(min-width:1024px){
+  .utility-address{display:block}
 }
 @media(min-width:960px){
   .with-heading{display:grid;grid-template-columns:4fr 8fr;gap:3rem;align-items:start}
@@ -283,4 +295,10 @@ legend+.label{margin-top:0}
 @media(max-width:479px){
   .portraits figcaption span{font-size:.8125rem}
   .actions .button{width:100%}
+}
+@media print{
+  .utility,.site-header nav,.js .site-header nav,.call-button,.js .menu-button,.site-footer,.skip{display:none}
+  .site-header,.js .site-header{position:static}
+  body,.tint,.page-head{background:var(--white)}
+  .button,.button.outline,.button.book{background:var(--white);border-color:var(--navy);color:var(--navy)}
 }

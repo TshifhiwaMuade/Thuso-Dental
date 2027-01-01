@@ -28,15 +28,17 @@ if (!$closed && $_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (($_POST['website'] ?? '') !== '') {
         // Only a bot fills in the hidden field.
         $problem = 'We couldn’t send your request. Please contact the practice.';
-    } elseif (in_array($fingerprint, $_SESSION['sent'] ?? [], true)) {
-        // A double click or an older tab: this same request has already been sent.
+    } elseif (($_SESSION['sent'] ?? '') === $fingerprint) {
+        // A double click or going back: this is the request that was last sent.
         $_SESSION['contact'] = $booking['contact'];
+        $_SESSION['treatment'] = $booking['treatment'];
         header('Location: book.php?sent=1', true, 303);
         exit;
     } elseif (!($errors = booking_errors($booking, $today))) {
         if (!too_many_requests($_SERVER['REMOTE_ADDR'] ?? '') && send_booking($booking)) {
-            $_SESSION['sent'][] = $fingerprint;
+            $_SESSION['sent'] = $fingerprint;
             $_SESSION['contact'] = $booking['contact'];
+            $_SESSION['treatment'] = $booking['treatment'];
             header('Location: book.php?sent=1', true, 303);
             exit;
         }
@@ -61,7 +63,8 @@ $options = function (string $key, array $choices) use ($booking): string {
     return $html;
 };
 
-$title = ($errors || $problem ? 'Problem: ' : '') . 'Book a visit to ' . practice('name');
+$title = $sent ? 'Request sent: ' . practice('name')
+    : ($errors || $problem ? 'Problem: ' : '') . 'Book a visit to ' . practice('name');
 $description = 'Request a time for scaling, teeth whitening, dentures, fillings, crowns, bridges or braces.';
 require __DIR__ . '/inc/header.php';
 ?>
@@ -73,11 +76,12 @@ require __DIR__ . '/inc/header.php';
 </div>
 <div class="section">
   <div class="wrap">
-    <p>We have your request. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$_SESSION['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
+    <p>Your request is on its way to us. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$_SESSION['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
 <?php if (shows(practice('phone'))): ?>
-    <p>To change it, call <?= phone_link() ?>.</p>
+    <p>To change it, or if you haven’t heard from us before the day you asked for, call <?= phone_link() ?>.</p>
 <?php endif ?>
-    <p><a href="treatments.php">How to prepare for your visit</a></p>
+<?php $slug = $_SESSION['treatment'] ?? ''; ?>
+    <p><a href="treatments.php<?= isset(treatments('booked')[$slug]) ? '#' . e($slug) : '' ?>">How to prepare for your visit</a></p>
   </div>
 </div>
 <?php else: ?>
@@ -132,7 +136,7 @@ foreach ($errors as $key => $message): ?>
         <label class="label" for="date">Preferred date</label>
         <?= $error('date') ?>
         <input type="date" id="date" name="date" value="<?= e($booking['date']) ?>" min="<?= $today->modify('+1 day')->format('Y-m-d') ?>" max="<?= $today->modify('+6 months')->format('Y-m-d') ?>" required<?= $invalid('date', 'date-help') ?>>
-        <p class="help" id="date-help">Need to be seen sooner? Call us, or walk in during opening hours.</p>
+        <p class="help" id="date-help">For today or tomorrow, it’s quicker to call us or walk in during opening hours.</p>
         <p class="label" id="time-label">Time of day</p>
         <div role="radiogroup" aria-labelledby="time-label" class="choices"<?= $invalid('time') ?>><?= $error('time') . $options('time', TIMES_OF_DAY) ?></div>
       </fieldset>
@@ -159,11 +163,11 @@ foreach ($errors as $key => $message): ?>
         <div role="radiogroup" aria-labelledby="contact-label" class="choices"<?= $invalid('contact') ?>><?= $error('contact') . $options('contact', CONTACT_BY) ?></div>
         <label class="label" for="note">Anything we should know? (optional)</label>
         <textarea id="note" name="note" rows="3" maxlength="500" aria-describedby="note-help"><?= e($booking['note']) ?></textarea>
-        <p class="help" id="note-help">For example, wheelchair access or a time that doesn’t suit you. Please keep medical details for your visit.</p>
+        <p class="help" id="note-help">For example, wheelchair access or a time that doesn’t suit you. Please don’t write medical details here. Tell us at your visit, before we start.</p>
       </fieldset>
 
       <?= $error('consent') ?>
-      <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes"<?= $booking['consent'] ? ' checked' : '' ?> required<?= $invalid('consent') ?>><span>I agree that <?= e(practice('name')) ?> may use these details, including the treatment I chose, to arrange this visit. If it’s for someone else, I may act for them. <a href="privacy.php">Privacy notice</a></span></label>
+      <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes"<?= $booking['consent'] ? ' checked' : '' ?> required<?= $invalid('consent') ?>><span>I agree that <?= e(practice('name')) ?> may use these details, including the treatment I chose, to arrange this visit. I’m 18 or older. If the visit is for someone else, they asked me to book it, or I’m their parent or guardian. <a href="privacy.php">Privacy notice</a></span></label>
       <button class="button book" type="submit">Send request</button>
     </form>
     <aside class="box booking-aside" aria-labelledby="aside-title">
