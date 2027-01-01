@@ -71,9 +71,9 @@ return [
         ],
     ],
 
-    'payment'      => 'We accept all medical aids. You can also pay with cash or card.',
-    // Some of the biggest, for the home page section that says every medical aid is accepted. Empty the list to
-    // remove that section. With logo set to null, the name shows as text.
+    'payment'      => 'You can pay with your medical aid, cash or card.',
+    // Some of the medical aids we accept, for the home page. Empty the list to remove that section.
+    // With logo set to null, the name shows as text.
     'medical_aids' => [
         ['name' => 'Discovery Health Medical Scheme', 'logo' => 'assets/images/medical-aids/discovery.svg'],
         ['name' => 'GEMS', 'logo' => 'assets/images/medical-aids/gems.png'],

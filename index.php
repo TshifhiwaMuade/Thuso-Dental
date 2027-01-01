@@ -72,8 +72,7 @@ $team = practice('team');
 <?php if (practice('medical_aids')): ?>
 <section class="section medical-aids">
   <div class="wrap">
-    <h2>We accept all medical aids</h2>
-    <p>These are some of the biggest in South Africa. If yours isn’t here, we still accept it.</p>
+    <h2>Some of the medical aids we accept</h2>
     <ul class="logos">
 <?php foreach (practice('medical_aids') as $aid): ?>
 <?php if ($aid['logo']): ?>
@@ -83,7 +82,7 @@ $team = practice('team');
 <?php endif ?>
 <?php endforeach ?>
     </ul>
-    <p class="muted">Plans differ in what they cover, so check your dental benefits before you come.</p>
+    <p>Before you come, call us on <?= phone_link() ?> to be sure we accept yours.</p>
   </div>
 </section>
 <?php endif ?>
