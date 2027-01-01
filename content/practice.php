@@ -55,7 +55,7 @@ return [
         [
             // BDT is a dental therapy degree. Don't write "dentist" here unless the practice confirms it.
             'name'            => 'Dr Elphus Muade',
-            'photo'           => 'assets/images/photos/ndivhoniswani-muade.jpg',
+            'photo'           => 'assets/images/photos/elphus-muade.jpg',
             'role'            => 'Founder',
             'qualifications'  => 'BDT (MEDUNSA), MPhil (Stell), MSc Med (Wits), PhD (UKZN)',
             'practice_number' => '9500022',
