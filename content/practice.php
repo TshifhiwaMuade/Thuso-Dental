@@ -73,7 +73,7 @@ return [
 
     'payment'      => 'You can pay with cash or card.',
     'medical_aid_note' => 'We accept all medical aids.',
-    // Examples for the home page. With logo set to null, the name shows as text.
+    // Some of the biggest, for the home page. With logo set to null, the name shows as text.
     'medical_aids' => [
         ['name' => 'Discovery Health Medical Scheme', 'logo' => 'assets/images/medical-aids/discovery.svg'],
         ['name' => 'GEMS', 'logo' => 'assets/images/medical-aids/gems.png'],
