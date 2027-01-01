@@ -9,6 +9,7 @@ Patients can request a booking for five longer treatments only: scaling and poli
 | Change this | In this file |
 | --- | --- |
 | Address, phone, hours, team, photos, mailboxes. The braces and orthodontics text in `content/treatments.php` also names a doctor | `content/practice.php` |
+| Medical aid logos: put the image in `assets/images/medical-aids/` and set that aid’s `logo` to its path | `content/practice.php` |
 | Treatments and which ones can be booked | `content/treatments.php` |
 | Colours and typefaces | `assets/css/theme.css` |
 | Layout | `assets/css/site.css` |

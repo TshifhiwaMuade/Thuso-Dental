@@ -72,6 +72,20 @@ return [
     ],
 
     'payment'      => 'You can pay with cash or card.',
+    'medical_aid_note' => 'We accept all medical aids.',
+    // Examples for the home page. With logo set to null, the name shows as text.
+    'medical_aids' => [
+        ['name' => 'Discovery Health Medical Scheme', 'logo' => 'assets/images/medical-aids/discovery.svg'],
+        ['name' => 'GEMS', 'logo' => 'assets/images/medical-aids/gems.png'],
+        ['name' => 'Bonitas', 'logo' => 'assets/images/medical-aids/bonitas.png'],
+        ['name' => 'Polmed', 'logo' => 'assets/images/medical-aids/polmed.png'],
+        ['name' => 'LA Health', 'logo' => 'assets/images/medical-aids/la-health.svg'],
+        ['name' => 'Momentum Medical Scheme', 'logo' => 'assets/images/medical-aids/momentum.svg'],
+        ['name' => 'Bestmed', 'logo' => 'assets/images/medical-aids/bestmed.svg'],
+        ['name' => 'Bankmed', 'logo' => 'assets/images/medical-aids/bankmed.png'],
+        ['name' => 'Medihelp', 'logo' => 'assets/images/medical-aids/medihelp.png'],
+        ['name' => 'Medshield', 'logo' => 'assets/images/medical-aids/medshield.png'],
+    ],
     'access'       => 'Parking available. Wheelchair accessible.',
 
     // Where booking requests are sent. The sending address must be on the site's own domain.
