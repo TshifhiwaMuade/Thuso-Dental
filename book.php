@@ -78,7 +78,7 @@ require __DIR__ . '/inc/header.php';
   <div class="wrap">
     <p>Your request is on its way to us. We’ll reach you by <?= ['call' => 'phone', 'whatsapp' => 'WhatsApp', 'email' => 'email'][$_SESSION['contact']] ?><?= shows(practice('reply_time')) ? ' within ' . field(practice('reply_time')) : '' ?> to agree on a time. Your visit isn’t booked until then.</p>
 <?php if (shows(practice('phone'))): ?>
-    <p>To change it, or if you haven’t heard from us before that day, call <?= phone_link() ?>.</p>
+    <p>To change it, or if you haven’t heard from us before the day you asked for, call <?= phone_link() ?>.</p>
 <?php endif ?>
 <?php $slug = $_SESSION['treatment'] ?? ''; ?>
     <p><a href="treatments.php<?= isset(treatments('booked')[$slug]) ? '#' . e($slug) : '' ?>">How to prepare for your visit</a></p>
